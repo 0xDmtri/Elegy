@@ -1,0 +1,273 @@
+# Elegy
+
+Two palettes for **[Ghostty](#ghostty), [tmux](#tmux) and [Neovim](#neovim)**,
+inspired by [Yago’s ’90 Elegy](docs/references.md) in GTA VI. Night puts
+pearl lettering on graphite. Day uses the pearl roof as paper and the front
+wheel as ink. The door magenta, lamp cyan and bumper green keep their roles.
+
+| [Day](docs/day.md) | [Night](docs/palette.md) |
+| --- | --- |
+| ![Day terminal and tmux](docs/screenshots/day-terminal.png) | ![Night terminal and tmux](docs/screenshots/terminal.png) |
+
+Each theme works independently. [lazy.nvim](#install) can install Elegy
+directly from GitHub. For Ghostty, tmux or the [offline preview](docs/preview.html),
+clone the repository and run the shell commands from its root.
+
+```sh
+git clone https://github.com/0xDmtri/Elegy.git
+cd Elegy
+```
+
+## Ghostty
+
+Copy [Day](ghostty/Elegy%20Day) and [Night](ghostty/Elegy) from the repo root:
+
+```sh
+themes="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/themes"
+mkdir -p "$themes"
+cp 'ghostty/Elegy Day' ghostty/Elegy "$themes/"
+```
+
+To follow the system appearance, set this in the Ghostty config and reload:
+
+```ini
+theme = light:Elegy Day,dark:Elegy
+```
+
+For one fixed palette, use `theme = Elegy Day` or `theme = Elegy` instead.
+Ghostty also accepts absolute paths in place of theme names if you prefer
+to follow the checkout without copying files.
+
+The theme sets colors for the 16 ANSI slots, cursor, selection, search and
+splits. On GTK with `window-theme = ghostty`, the title bar matches the
+status line. Your font, opacity, blur, keybindings and `palette-generate`
+setting stay yours. Explicit colors in the main config override the theme.
+Tested with Ghostty 1.4.1.
+
+**Optional:** [Generate the door print](wallpaper/README.md) for a full-window
+background made from the illustrations on Yago’s wrap. Ghostty switches the
+print between Night and Day. Transparent Neovim shows it through the editor.
+The standard themes remain plain.
+
+## tmux
+
+![tmux status line with prefix active and with a zoomed pane](docs/screenshots/tmux.png)
+
+The session badge turns gold after the prefix key. The current window is
+cyan and `Z` marks a zoomed pane. A red `SYNC` warns when typing goes to
+multiple panes. A cyan `COPY` marks copy mode. Both stay visible when zoomed.
+The hostname takes up to 20 columns and hides below 80 columns.
+Borders, copy mode, messages, menus and popups use the same palette without
+painting over the terminal background in panes.
+
+Copy both themes into the tmux configuration directory.
+
+```sh
+mkdir -p "$HOME/.config/tmux/themes"
+cp tmux/elegy.conf tmux/elegy-day.conf "$HOME/.config/tmux/themes/"
+```
+
+In `tmux.conf`, load [Day](tmux/elegy-day.conf) or [Night](tmux/elegy.conf)
+after other status or plugin settings.
+
+```tmux
+source-file ~/.config/tmux/themes/elegy-day.conf
+```
+
+For Night, use `elegy.conf` instead. To switch in a running session, use
+`source-file` at the tmux command prompt (prefix then `:`).
+
+To preview Day before installing, run this from the repository root outside tmux.
+
+```sh
+tmux -L "elegy-preview-$$" -f "$PWD/tmux/elegy-day.conf" new-session -s preview
+```
+
+Exit the preview shell to close it. Neither file installs hooks or binds keys.
+For automatic switching on tmux 3.8a, keep a starting theme above and add
+these optional hooks **in place of** any other theme loaders:
+
+```tmux
+set-hook -g client-light-theme 'source-file ~/.config/tmux/themes/elegy-day.conf'
+set-hook -g client-dark-theme  'source-file ~/.config/tmux/themes/elegy.conf'
+```
+
+These need a terminal that reports appearance changes. Styles are global to
+the server, so if clients disagree the last event wins.
+
+## Neovim
+
+| Rust · Day | Rust · Night |
+| --- | --- |
+| ![Rust with rust-analyzer in Day](docs/screenshots/day-rust.png) | ![Rust with rust-analyzer in Night](docs/screenshots/rust.png) |
+
+One colorscheme, two backgrounds. Use `:set background=light` for Day or
+`:set background=dark` for Night. Neovim reloads Elegy when the option changes.
+Neovim 0.13 can also follow a terminal that reports its appearance. For that
+behavior, leave `background` unset in your config. Open a new `:terminal`
+to pick up the new ANSI colors after a switch.
+
+| Completion with blink.cmp | Lua | Solidity |
+| --- | --- | --- |
+| ![Completion with blink.cmp](docs/screenshots/blink.png) | ![Lua](docs/screenshots/lua.png) | ![Solidity](docs/screenshots/solidity.png) |
+
+### Requirements
+
+- Neovim 0.13, which it is built and tested on. It uses nothing newer than
+  the 0.11 API, but hasn't been run on anything older than 0.13.
+- A terminal with true colour, and undercurl for diagnostics
+
+### Install
+
+Add this to your [lazy.nvim](https://github.com/folke/lazy.nvim) plugins.
+The Neovim runtime lives in [nvim/](nvim/), so the config adds that directory
+to `runtimepath` before loading Elegy.
+
+```lua
+{
+    "0xDmtri/Elegy",
+    name = "elegy",
+    lazy = false,
+    priority = 1000,
+    opts = {},
+    config = function(plugin, opts)
+        vim.opt.runtimepath:prepend(plugin.dir .. "/nvim")
+        require("elegy").setup(opts)
+        vim.cmd.colorscheme("elegy")
+    end,
+}
+```
+
+To start in Day, set `vim.o.background = "light"` before loading the colorscheme.
+To try Elegy without a plugin manager, run this from the repository root.
+
+```sh
+nvim --clean --cmd 'lua vim.opt.runtimepath:prepend(vim.fn.getcwd() .. "/nvim")' -c 'colorscheme elegy'
+```
+
+`setup()` is only needed to change an option.
+
+### Options
+
+These are the defaults.
+
+```lua
+require("elegy").setup({
+    -- Drop the editor, float and statusline backgrounds so the terminal shows
+    -- through. true, false, or "auto" to follow transparent.nvim.
+    transparent = "auto",
+
+    -- false removes italics everywhere; a table picks them per category.
+    italics = {
+        comments = true,
+        keywords = false,
+    },
+
+    -- Give windows that aren't the current one a darker background.
+    dim_inactive = false,
+
+    -- Set the 16 colours of :terminal.
+    terminal_colors = true,
+
+    -- Change palette colours before the highlight groups are built.
+    on_colors = nil, -- function(palette, variant) end
+
+    -- Change, add or remove highlight groups after they are built.
+    on_highlights = nil, -- function(hl, palette, variant) end
+})
+```
+
+#### Overrides
+
+`on_colors` gets the palette, a table of role names to `#rrggbb`. `on_highlights`
+gets every group the theme is about to set and the same palette. A group is an
+`nvim_set_hl()` definition, or the name of a group to link to; `nil` leaves a
+group to Neovim. Both callbacks receive the current variant (`"day"` or
+`"night"`) as their last argument. You can also query it with
+`require("elegy").variant()`.
+
+```lua
+require("elegy").setup({
+    on_colors = function(palette, variant)
+        if variant == "day" then
+            palette.comment = palette.fg_muted
+        end
+    end,
+    on_highlights = function(hl, palette)
+        hl.CursorLineNr = { fg = palette.keyword, bold = true }
+        hl["@lsp.mod.mutable"] = { underline = true }
+        hl.FloatTitle = "Title"
+    end,
+})
+```
+
+#### Transparency
+
+With `transparent = true`, Normal, floats, the statusline and the tabline have
+no background; the popup menu, the cursor line, selections, diffs and the
+treesitter context keep theirs. Match the terminal background to the editor:
+Day expects a light backdrop, Night a dark one. Desktop wallpaper and terminal
+opacity affect the contrast.
+
+With [transparent.nvim](https://github.com/xiyaowong/transparent.nvim) nothing
+needs configuring: `"auto"` follows `vim.g.transparent_enabled`, and
+`:TransparentEnable`, `:TransparentDisable` and `:TransparentToggle` re-apply
+the theme in the right mode.
+
+#### lualine
+
+The theme ships `lualine.themes.elegy`. `theme = "auto"` picks it up; so does
+`theme = "elegy"`.
+
+### Neovim coverage
+
+- The editor UI, the classic syntax groups, every treesitter capture, and LSP
+  semantic tokens, including the ones rust-analyzer adds
+- LSP document highlights with cyan for reads and bold text on magenta for
+  writes when the language server distinguishes them
+- Snippets with a bold active field and dotted underlines for the other fields
+- Diagnostics in signs, underlines, virtual text, virtual lines, floats,
+  quickfix and location lists
+- Git commit subjects, overflow and file status. In word diffs
+  (`:set diffopt+=inline:word`), green marks additions and blue marks replacements
+- The 16 terminal colours
+- Plugins: blink.cmp, gitsigns, lualine, snacks.nvim (picker, explorer,
+  dashboard, notifier, indent, input), which-key, neogit, diffview, markview,
+  todo-comments, nvim-treesitter-context, crates.nvim, lazy.nvim, mason.nvim.
+  fidget.nvim and harpoon draw with standard groups, which are themed.
+
+## Development
+
+```sh
+make test         # palette parity, Neovim checks and lazy.nvim smoke tests
+make test-ports   # native checks with Ghostty and tmux installed
+make ghostty      # regenerate both Ghostty themes after a palette change
+make check        # static palette checks and Neovim tests without plugins
+make smoke        # lazy.nvim with lualine and transparent.nvim
+make shots        # render Night in shots/
+make shots SHOTS="rust syntax"  # render these two scenes, including blink in rust
+make shots SHOTS="editing review diff"  # snippets, quickfix, Git commit and word diff
+make shots BACKGROUND=light  # render Day in shots/day-*.png
+make screenshots  # refresh the Neovim images in docs/screenshots
+make snapshot     # re-read plugin groups after updating plugins
+make fmt          # format Lua with stylua
+```
+
+The Neovim tests ignore your config and keep data in a temporary directory.
+`make test-ghostty` resolves both names and the pair in a temporary config (set
+`GHOSTTY` to the executable if needed). `make test-tmux` checks styles and
+rendered output on isolated servers with tmux 3.8.
+
+`make smoke`, `make shots` and `make snapshot` read plugins from
+`~/.local/share/nvim/lazy` (set `ELEGY_PLUGINS` for another location).
+`make shots` uses [uv](https://docs.astral.sh/uv/) for rendering. The
+`rust` scene also needs rust-analyzer.
+Use [scene names](scripts/shots/scenes.lua) for `SHOTS`. Unknown names fail
+before rendering. A timeout fails the scene. `make screenshots` updates the
+README and preview images only after both Night and Day render successfully.
+
+[Day](nvim/lua/elegy/day.lua) and [Night](nvim/lua/elegy/palette.lua) define
+the shared colors. `make check` compares them with the palette guides and
+offline preview, validates the standalone tmux colors and checks both
+Ghostty files against Neovim’s terminal colors. Only the Ghostty files are
+generated.

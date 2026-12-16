@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elegy · Day and Night theme preview</title>
+<style>
+:root {
+  color-scheme: dark;
+  --base: #171620; --dim: #111119; --surface: #1e1d28; --cursorline: #252432;
+  --fg: #eae6eb; --secondary: #c5c3cf; --muted: #a0a0b4; --line: #706e84;
+  --keyword: #f181e6; --func: #76d5e6; --type: #bca6fc; --string: #95e990;
+  --number: #f7a77a; --constant: #f6bbdc; --macro: #ff91b8; --comment: #8e91a6;
+  --error: #ff6472; --warn: #f4d568; --info: #71aeff; --hint: #9ec1ad;
+  --punct: #9995ad; --operator: #bab6d1; --param: #cfccdc; --escape: #8ee8cb;
+}
+:root:has(#day:checked) {
+  color-scheme: light;
+  --base: #f6f3f5; --dim: #e5e3ed; --surface: #eae6eb; --cursorline: #ece8f5;
+  --fg: #312f3a; --secondary: #454755; --muted: #5d5b6f; --line: #817e91;
+  --keyword: #a31388; --func: #006278; --type: #6240ad; --string: #256620;
+  --number: #9d4518; --constant: #84365e; --macro: #ac2857; --comment: #666476;
+  --error: #bb1831; --warn: #7d5700; --info: #165ca0; --hint: #42645d;
+  --punct: #68637c; --operator: #514b68; --param: #49445d; --escape: #00685b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--dim); color: var(--fg); font: 15px/1.5 'Hack Nerd Font Mono', Menlo, Consolas, monospace; }
+main { margin: auto; max-width: 832px; background: var(--base); }
+header { display: flex; align-items: center; flex-wrap: wrap; padding: 14px 24px; background: var(--surface); gap: 12px; }
+label { display: flex; gap: 6px; cursor: pointer; align-items: center; }
+input { margin: 0; accent-color: var(--keyword); }
+.views { display: flex; flex-wrap: wrap; padding: 0 14px; background: var(--surface); }
+.views label { padding: 8px 10px; color: var(--secondary); font-size: 14px; border-bottom: 3px solid transparent; }
+.views input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.views label:hover { color: var(--func); }
+.views label:has(:focus-visible) { outline: 2px solid var(--func); outline-offset: -3px; }
+.views label:has(:checked) { color: var(--keyword); background: var(--base); border-color: currentColor; }
+figure { display: none; margin: 0; }
+main:has(#editing:checked) .editing, main:has(#diff:checked) .diff, main:has(#quickfix:checked) .quickfix,
+main:has(#commit:checked) .commit, main:has(#terminal:checked) .terminal { display: block; }
+main:has(#rust:not(:checked)) .rust { display: none; }
+figure div { overflow-x: auto; }
+figure img { width: 100%; min-width: 690px; display: block; }
+figcaption { color: var(--secondary); font-size: 13px; padding: 12px 24px; background: var(--surface); }
+.day, :root:has(#day:checked) .night { display: none; }
+:root:has(#day:checked) .day { display: revert; }
+:root:has(#day:checked) img.day { display: block; }
+h1 { margin: 0; color: var(--fg); font-size: 16px; }
+a { color: var(--secondary); text-underline-offset: 4px; font-size: 13px; }
+section { padding: 16px 0; overflow: auto; }
+pre { margin: 0; font: inherit; font-size: clamp(13px, 2vw, 16px); line-height: 1.58; width: max-content; min-width: 100%; }
+.line { display: inline-block; width: 100%; padding-right: 2ch; }
+.line::before { content: attr(data-n); display: inline-block; width: 4ch; margin-right: 3ch; text-align: right; color: var(--line); }
+.active { background: var(--cursorline); }
+.active::before { color: var(--fg); }
+i { font-style: normal; }
+.k { color: var(--keyword); } .f { color: var(--func); } .t { color: var(--type); }
+.s { color: var(--string); } .n { color: var(--number); } .c { color: var(--constant); }
+.m { color: var(--macro); } .comment { color: var(--comment); font-style: italic; }
+.p { color: var(--punct); } .op { color: var(--operator); } .arg { color: var(--param); } .esc { color: var(--escape); }
+.status, footer { display: flex; align-items: center; gap: 2ch; flex-wrap: wrap; }
+.status { background: var(--surface); color: var(--secondary); padding-right: 2ch; font-size: 14px; }
+.status strong { background: var(--keyword); color: var(--base); padding: 5px 2ch; }
+.right { margin-left: auto; }
+.swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; font-size: 13px; padding: 24px 24px 18px; }
+.swatches span::before { content: ''; display: block; height: 24px; margin-bottom: 6px; background: currentColor; }
+footer { padding: 0 24px 22px; font-size: 13px; }
+small { color: var(--muted); font-size: inherit; }
+@media (max-width: 660px) {
+  .swatches { grid-template-columns: repeat(4, 1fr); row-gap: 12px; }
+  .status, footer { font-size: 12px; gap: 1ch; }
+  .status strong { padding-inline: 1ch; }
+  footer .right { margin-left: 0; flex-basis: 100%; }
+  .line::before { width: 3ch; margin-right: 2ch; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Yago’s Elegy</h1>
+  <label><input type="radio" name="palette" id="day">Day</label>
+  <label><input type="radio" name="palette" id="night" checked>Night</label>
+  <a class="right" href="https://www.gtabase.com/gta-6/vehicles/yagos-elegy">GTA Base reference ↗</a>
+</header>
+<div class="views" role="radiogroup" aria-label="Preview">
+  <label><input type="radio" name="view" id="rust" checked>Rust</label>
+  <label><input type="radio" name="view" id="editing">Editing</label>
+  <label><input type="radio" name="view" id="diff">Diff</label>
+  <label><input type="radio" name="view" id="quickfix">Quickfix</label>
+  <label><input type="radio" name="view" id="commit">Commit</label>
+  <label><input type="radio" name="view" id="terminal">Terminal</label>
+</div>
+<div class="rust">
+<section aria-label="Rust syntax mockup with relative line numbers">
+<pre><span class="line" data-n="6"><i class="k">const</i> <i class="c">LIMIT</i><i class="p">:</i> <i class="t">u32</i> <i class="op">=</i> <i class="n">7_500</i><i class="p">;</i></span>
+<span class="line" data-n="5"></span>
+<span class="line" data-n="4"><i class="comment">// Shift early enough to stay below the redline.</i></span>
+<span class="line" data-n="3"><i class="k">fn</i> <i class="f">shift_point</i><i class="p">(</i><i class="arg">rpm</i><i class="p">:</i> <i class="t">u32</i><i class="p">,</i> <i class="arg">gear</i><i class="p">:</i> <i class="t">u8</i><i class="p">)</i> <i class="op">-&gt;</i> <i class="t">Option</i><i class="p">&lt;</i><i class="t">u8</i><i class="p">&gt; {</i></span>
+<span class="line" data-n="2">    <i class="k">let</i> target <i class="op">=</i> <i class="c">LIMIT</i> <i class="op">-</i> <i class="n">300</i><i class="p">;</i></span>
+<span class="line" data-n="1">    <i class="k">if</i> <i class="arg">rpm</i> <i class="op">&gt;=</i> target <i class="op">&amp;&amp;</i> <i class="arg">gear</i> <i class="op">&lt;</i> <i class="n">6</i> <i class="p">{</i></span>
+<span class="line active" data-n="7">        <i class="c">Some</i><i class="p">(</i><i class="arg">gear</i> <i class="op">+</i> <i class="n">1</i><i class="p">)</i></span>
+<span class="line" data-n="1">    <i class="p">}</i> <i class="k">else</i> <i class="p">{</i></span>
+<span class="line" data-n="2">        <i class="c">None</i></span>
+<span class="line" data-n="3">    <i class="p">}</i></span>
+<span class="line" data-n="4"><i class="p">}</i></span>
+<span class="line" data-n="5"></span>
+<span class="line" data-n="6"><i class="k">fn</i> <i class="f">main</i><i class="p">() {</i></span>
+<span class="line" data-n="7">    <i class="k">if let</i> <i class="c">Some</i><i class="p">(</i>next<i class="p">)</i> <i class="op">=</i> <i class="f">shift_point</i><i class="p">(</i><i class="n">7_300</i><i class="p">,</i> <i class="n">3</i><i class="p">) {</i></span>
+<span class="line" data-n="8">        <i class="m">println!</i><i class="p">(</i><i class="s">"Shift to gear </i><i class="esc">{next}</i><i class="s">"</i><i class="p">);</i></span>
+<span class="line" data-n="9">    <i class="p">}</i></span>
+<span class="line" data-n="10"><i class="p">}</i></span></pre>
+</section>
+<div class="status"><strong>NORMAL</strong><span>master</span><span>src/main.rs</span><span class="right">rust</span><span>7:9</span></div>
+</div>
+<figure class="editing">
+  <div>
+    <img class="night" src="screenshots/editing.png" alt="Night Rust snippet with shift selected, two pending fields and highlighted uses of gear">
+    <img class="day" src="screenshots/day-editing.png" alt="Day Rust snippet with shift selected, two pending fields and highlighted uses of gear">
+  </div>
+  <figcaption>Neovim · Reads of <code>gear</code> have a cyan tint. The write is bold on magenta. Dots mark the next snippet fields.</figcaption>
+</figure>
+<figure class="diff">
+  <div>
+    <img class="night" src="screenshots/diff.png" alt="Night diff with a changed RPM limit and an added margin">
+    <img class="day" src="screenshots/day-diff.png" alt="Day diff with a changed RPM limit and an added margin">
+  </div>
+  <figcaption>Neovim · Blue marks replacements. Green marks additions, including the new margin inside a changed line.</figcaption>
+</figure>
+<figure class="quickfix">
+  <div>
+    <img class="night" src="screenshots/quickfix.png" alt="Night Rust diagnostics with the type mismatch selected in quickfix">
+    <img class="day" src="screenshots/day-quickfix.png" alt="Day Rust diagnostics with the type mismatch selected in quickfix">
+  </div>
+  <figcaption>Neovim · Match the gutter signs and underlines to the quickfix list. The bold row is the current result.</figcaption>
+</figure>
+<figure class="commit">
+  <div>
+    <img class="night" src="screenshots/gitcommit.png" alt="Night commit buffer showing staged, unstaged, unmerged and untracked paths">
+    <img class="day" src="screenshots/day-gitcommit.png" alt="Day commit buffer showing staged, unstaged, unmerged and untracked paths">
+  </div>
+  <figcaption>Neovim · Gold marks the part of the subject past the summary limit. Red marks unresolved conflicts.</figcaption>
+</figure>
+<figure class="terminal">
+  <div>
+    <img class="night" src="screenshots/terminal.png" alt="Night ANSI swatches and the tmux status line">
+    <img class="day" src="screenshots/day-terminal.png" alt="Day ANSI swatches and the tmux status line">
+  </div>
+  <figcaption>Ghostty and tmux · Both ANSI rows use the same color order as Neovim’s terminal.</figcaption>
+</figure>
+<div class="swatches" aria-label="Syntax colors">
+  <span class="k">Keyword</span><span class="f">Function</span><span class="t">Type</span><span class="s">String</span>
+  <span class="n">Number</span><span class="c">Constant</span><span class="m">Macro</span><span class="comment">Comment</span>
+</div>
+<footer>
+  <span style="color:var(--error)">× Error</span><span style="color:var(--warn)">! Warn</span>
+  <span style="color:var(--info)">i Info</span><span style="color:var(--hint)">◇ Hint</span>
+  <small class="right">On base · <span class="night">14.5:1 text · 5.8:1 comments</span><span class="day">11.9:1 text · 5.2:1 comments</span></small>
+</footer>
+</main>
+</body>
+</html>

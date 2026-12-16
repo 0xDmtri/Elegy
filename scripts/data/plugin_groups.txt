@@ -1,0 +1,720 @@
+# Highlight groups defined by the plugins, with their defaults under the default colorscheme.
+# Written by scripts/snapshot.lua (make snapshot). Don't edit by hand.
+#   Name -> Target   links to Target
+#   Name = attrs     has colours of its own (hard-coded, or computed from the colorscheme)
+#   Name = -         is defined, with nothing set
+BlinkCmpDoc -> NormalFloat
+BlinkCmpDocBorder -> NormalFloat
+BlinkCmpDocCursorLine -> Visual
+BlinkCmpDocSeparator -> NormalFloat
+BlinkCmpGhostText -> NonText
+BlinkCmpKind -> PmenuKind
+BlinkCmpKindClass -> BlinkCmpKind
+BlinkCmpKindColor -> BlinkCmpKind
+BlinkCmpKindConstant -> BlinkCmpKind
+BlinkCmpKindConstructor -> BlinkCmpKind
+BlinkCmpKindEnum -> BlinkCmpKind
+BlinkCmpKindEnumMember -> BlinkCmpKind
+BlinkCmpKindEvent -> BlinkCmpKind
+BlinkCmpKindFeature -> Special
+BlinkCmpKindField -> BlinkCmpKind
+BlinkCmpKindFile -> BlinkCmpKind
+BlinkCmpKindFolder -> BlinkCmpKind
+BlinkCmpKindFunction -> BlinkCmpKind
+BlinkCmpKindInterface -> BlinkCmpKind
+BlinkCmpKindKeyword -> BlinkCmpKind
+BlinkCmpKindMethod -> BlinkCmpKind
+BlinkCmpKindModule -> BlinkCmpKind
+BlinkCmpKindOperator -> BlinkCmpKind
+BlinkCmpKindProperty -> BlinkCmpKind
+BlinkCmpKindReference -> BlinkCmpKind
+BlinkCmpKindSnippet -> BlinkCmpKind
+BlinkCmpKindStruct -> BlinkCmpKind
+BlinkCmpKindText -> BlinkCmpKind
+BlinkCmpKindTypeParameter -> BlinkCmpKind
+BlinkCmpKindUnit -> BlinkCmpKind
+BlinkCmpKindValue -> BlinkCmpKind
+BlinkCmpKindVariable -> BlinkCmpKind
+BlinkCmpKindVersion -> Special
+BlinkCmpLabelDeprecated -> PmenuExtra
+BlinkCmpLabelDescription -> PmenuExtra
+BlinkCmpLabelDetail -> PmenuExtra
+BlinkCmpMenu -> Pmenu
+BlinkCmpMenuBorder -> Pmenu
+BlinkCmpMenuSelection -> PmenuSel
+BlinkCmpScrollBarGutter -> PmenuSbar
+BlinkCmpScrollBarThumb -> PmenuThumb
+BlinkCmpSignatureHelp -> NormalFloat
+BlinkCmpSignatureHelpActiveParameter -> LspSignatureActiveParameter
+BlinkCmpSignatureHelpBorder -> NormalFloat
+BlinkCmpSource -> PmenuExtra
+CmpItemKindFeature -> Special
+CmpItemKindVersion -> Special
+CratesNvimError -> DiagnosticVirtualTextError
+CratesNvimLoading -> DiagnosticVirtualTextInfo
+CratesNvimNoMatch -> DiagnosticVirtualTextError
+CratesNvimPopupBuildDependenciesTitle -> Statement
+CratesNvimPopupDependency -> NONE
+CratesNvimPopupDependencyVersion -> String
+CratesNvimPopupDescription -> Comment
+CratesNvimPopupDevDependenciesTitle -> Statement
+CratesNvimPopupEnabled = fg=#23ab49
+CratesNvimPopupFeature -> NONE
+CratesNvimPopupLabel -> Identifier
+CratesNvimPopupLoading -> Special
+CratesNvimPopupNormalDependenciesTitle -> Statement
+CratesNvimPopupOptional -> Comment
+CratesNvimPopupPillBorder = fg=#3a3a3a
+CratesNvimPopupPillText = bg=#3a3a3a fg=#e0e0e0
+CratesNvimPopupPreRelease -> DiagnosticVirtualTextWarn
+CratesNvimPopupTitle -> Title
+CratesNvimPopupTransitive = fg=#238bb9
+CratesNvimPopupUrl -> Underlined
+CratesNvimPopupValue -> String
+CratesNvimPopupVersion -> NONE
+CratesNvimPopupVersionDate -> Comment
+CratesNvimPopupYanked -> DiagnosticVirtualTextError
+CratesNvimPreRelease -> DiagnosticVirtualTextError
+CratesNvimSearching -> DiagnosticVirtualTextInfo
+CratesNvimUpgrade -> DiagnosticVirtualTextWarn
+CratesNvimVersion -> DiagnosticVirtualTextInfo
+CratesNvimYanked -> DiagnosticVirtualTextError
+DiffviewCursorLine -> CursorLine
+DiffviewDiffAdd -> DiffAdd
+DiffviewDiffAddAsDelete = bold fg=#ffc0b9
+DiffviewDiffChange -> DiffChange
+DiffviewDiffDelete -> DiffDelete
+DiffviewDiffDeleteDim -> Comment
+DiffviewDiffText -> DiffText
+DiffviewDim1 = fg=#9b9ea4
+DiffviewEndOfBuffer -> EndOfBuffer
+DiffviewFilePanelConflicts -> DiagnosticSignWarn
+DiffviewFilePanelCounter = bold fg=#a6dbff
+DiffviewFilePanelDeletions -> diffRemoved
+DiffviewFilePanelFileName = fg=#e0e2ea
+DiffviewFilePanelInsertions -> diffAdded
+DiffviewFilePanelPath -> Comment
+DiffviewFilePanelRootPath -> DiffviewFilePanelTitle
+DiffviewFilePanelSelected -> Type
+DiffviewFilePanelTitle = bold fg=#e0e2ea
+DiffviewFolderName -> Directory
+DiffviewFolderSign -> PreProc
+DiffviewHash -> Identifier
+DiffviewNonText -> NonText
+DiffviewNormal -> Normal
+DiffviewPrimary = fg=#8cf8f7
+DiffviewReference -> Function
+DiffviewReflogSelector -> Special
+DiffviewSecondary = fg=#b3f6c0
+DiffviewSignColumn -> Normal
+DiffviewStatusAdded -> diffAdded
+DiffviewStatusBroken -> diffRemoved
+DiffviewStatusCopied -> diffChanged
+DiffviewStatusDeleted -> diffRemoved
+DiffviewStatusIgnored -> Comment
+DiffviewStatusLine -> StatusLine
+DiffviewStatusLineNC -> StatusLineNC
+DiffviewStatusModified -> diffChanged
+DiffviewStatusRenamed -> diffChanged
+DiffviewStatusTypeChange -> diffChanged
+DiffviewStatusUnknown -> diffRemoved
+DiffviewStatusUnmerged -> diffChanged
+DiffviewStatusUntracked -> diffAdded
+DiffviewWinSeparator -> WinSeparator
+GitSignsAdd -> Added
+GitSignsAddCul -> GitSignsAdd
+GitSignsAddInline -> TermCursor
+GitSignsAddLn -> DiffAdd
+GitSignsAddLnInline -> GitSignsAddInline
+GitSignsAddNr -> GitSignsAdd
+GitSignsAddPreview -> DiffAdd
+GitSignsChange -> Changed
+GitSignsChangeCul -> GitSignsChange
+GitSignsChangeInline -> TermCursor
+GitSignsChangeLn -> DiffChange
+GitSignsChangeLnInline -> GitSignsChangeInline
+GitSignsChangeNr -> GitSignsChange
+GitSignsChangedelete -> GitSignsChange
+GitSignsChangedeleteCul -> GitSignsChangeCul
+GitSignsChangedeleteLn -> GitSignsChangeLn
+GitSignsChangedeleteNr -> GitSignsChangeNr
+GitSignsCurrentLineBlame -> NonText
+GitSignsDelete -> Removed
+GitSignsDeleteCul -> GitSignsDelete
+GitSignsDeleteInline -> TermCursor
+GitSignsDeleteLnInline -> GitSignsDeleteInline
+GitSignsDeleteNr -> GitSignsDelete
+GitSignsDeletePreview -> DiffDelete
+GitSignsDeleteVirtLn -> DiffDelete
+GitSignsDeleteVirtLnInLine -> GitSignsDeleteLnInline
+GitSignsDiffStaged = bg=#14161b fg=#bec0c6
+GitSignsNoEOLPreview -> Constant
+GitSignsStagedAdd = fg=#597b60
+GitSignsStagedAddCul = fg=#597b60
+GitSignsStagedAddLn = bg=#005523 fg=#77787c
+GitSignsStagedAddNr = fg=#597b60
+GitSignsStagedChange = fg=#467c7b
+GitSignsStagedChangeCul = fg=#467c7b
+GitSignsStagedChangeLn = bg=#4f5258 fg=#77787c
+GitSignsStagedChangeNr = fg=#467c7b
+GitSignsStagedChangedelete = fg=#467c7b
+GitSignsStagedChangedeleteCul = fg=#467c7b
+GitSignsStagedChangedeleteLn = bg=#4f5258 fg=#77787c
+GitSignsStagedChangedeleteNr = fg=#467c7b
+GitSignsStagedDelete = fg=#7f605c
+GitSignsStagedDeleteCul = fg=#7f605c
+GitSignsStagedDeleteNr = fg=#7f605c
+GitSignsStagedTopdelete = fg=#7f605c
+GitSignsStagedTopdeleteCul = fg=#7f605c
+GitSignsStagedTopdeleteNr = fg=#7f605c
+GitSignsStagedUntracked = fg=#597b60
+GitSignsStagedUntrackedCul = fg=#597b60
+GitSignsStagedUntrackedLn = bg=#005523 fg=#77787c
+GitSignsStagedUntrackedNr = fg=#597b60
+GitSignsTopdelete -> GitSignsDelete
+GitSignsTopdeleteCul -> GitSignsDeleteCul
+GitSignsTopdeleteNr -> GitSignsDeleteNr
+GitSignsUntracked -> GitSignsAdd
+GitSignsUntrackedCul -> GitSignsAddCul
+GitSignsUntrackedLn -> GitSignsAddLn
+GitSignsUntrackedNr -> GitSignsAddNr
+GitSignsVirtLnum -> GitSignsDeleteVirtLn
+LazyBold = bold
+LazyButton -> CursorLine
+LazyButtonActive -> Visual
+LazyComment -> Comment
+LazyCommit -> @variable.builtin
+LazyCommitIssue -> Number
+LazyCommitScope -> Italic
+LazyCommitType -> Title
+LazyDimmed -> Conceal
+LazyDir -> @markup.link
+LazyError -> DiagnosticError
+LazyH1 -> IncSearch
+LazyH2 -> Bold
+LazyInfo -> DiagnosticInfo
+LazyItalic = italic
+LazyLocal -> Constant
+LazyNoCond -> DiagnosticWarn
+LazyNormal -> NormalFloat
+LazyProgressDone -> Constant
+LazyProgressTodo -> LineNr
+LazyProp -> Conceal
+LazyReasonCmd -> Operator
+LazyReasonEvent -> Constant
+LazyReasonFt -> Character
+LazyReasonImport -> Identifier
+LazyReasonKeys -> Statement
+LazyReasonPlugin -> Special
+LazyReasonRequire -> @variable.parameter
+LazyReasonRuntime -> @macro
+LazyReasonSource -> Character
+LazyReasonStart -> @variable.member
+LazySpecial -> @punctuation.special
+LazyTaskOutput -> MsgArea
+LazyUrl -> @markup.link
+LazyValue -> @string
+LazyWarning -> DiagnosticWarn
+MarkviewBlockQuoteDefault -> MarkviewPalette0Fg
+MarkviewBlockQuoteError -> MarkviewPalette1Fg
+MarkviewBlockQuoteNote -> MarkviewPalette5Fg
+MarkviewBlockQuoteOk -> MarkviewPalette4Fg
+MarkviewBlockQuoteSpecial -> MarkviewPalette3Fg
+MarkviewBlockQuoteWarn -> MarkviewPalette2Fg
+MarkviewCheckboxCancelled -> MarkviewPalette0Fg
+MarkviewCheckboxChecked -> MarkviewPalette4Fg
+MarkviewCheckboxPending -> MarkviewPalette2Fg
+MarkviewCheckboxProgress -> MarkviewPalette6Fg
+MarkviewCheckboxStriked = fg=#9b9da3 strikethrough
+MarkviewCheckboxUnchecked -> MarkviewPalette1Fg
+MarkviewCode = bg=#1e2128
+MarkviewCodeFg = fg=#1e2128
+MarkviewCodeInfo = bg=#1e2128 fg=#9b9ea4
+MarkviewEmail -> @markup.link.url.markdown_inline
+MarkviewGradient0 = fg=#14151a
+MarkviewGradient1 = fg=#1d1f25
+MarkviewGradient2 = fg=#292c32
+MarkviewGradient3 = fg=#383b42
+MarkviewGradient4 = fg=#4a4d55
+MarkviewGradient5 = fg=#60636b
+MarkviewGradient6 = fg=#797c85
+MarkviewGradient7 = fg=#979aa2
+MarkviewGradient8 = fg=#b9bbc4
+MarkviewGradient9 = fg=#e0e1e9
+MarkviewHeading1 -> MarkviewPalette1
+MarkviewHeading1Sign -> MarkviewPalette1Sign
+MarkviewHeading2 -> MarkviewPalette2
+MarkviewHeading2Sign -> MarkviewPalette2Sign
+MarkviewHeading3 -> MarkviewPalette3
+MarkviewHeading3Sign -> MarkviewPalette3Sign
+MarkviewHeading4 -> MarkviewPalette4
+MarkviewHeading4Sign -> MarkviewPalette4Sign
+MarkviewHeading5 -> MarkviewPalette5
+MarkviewHeading5Sign -> MarkviewPalette5Sign
+MarkviewHeading6 -> MarkviewPalette6
+MarkviewHeading6Sign -> MarkviewPalette6Sign
+MarkviewHyperlink -> @markup.link.label.markdown_inline
+MarkviewIcon0 = bg=#1e2128 fg=#9b9da3
+MarkviewIcon1 = bg=#1e2128 fg=#e0e1e9
+MarkviewIcon2 = bg=#1e2128 fg=#e0e1e9
+MarkviewIcon3 = bg=#1e2128 fg=#e0e1e9
+MarkviewIcon4 = bg=#1e2128 fg=#e0e1e9
+MarkviewIcon5 = bg=#1e2128 fg=#e0e1e9
+MarkviewIcon6 = bg=#1e2128 fg=#e0e1e9
+MarkviewImage -> @markup.link.label.markdown_inline
+MarkviewInlineCode = bg=#23262d
+MarkviewListItemMinus -> MarkviewPalette2Fg
+MarkviewListItemPlus -> MarkviewPalette4Fg
+MarkviewListItemStar -> MarkviewPalette6Fg
+MarkviewPalette0 = bg=#1e2026 fg=#9b9da3
+MarkviewPalette0Bg = bg=#1e2026
+MarkviewPalette0Fg = fg=#9b9da3
+MarkviewPalette0Sign = fg=#9b9da3
+MarkviewPalette1 = bg=#212329 fg=#e0e1e9
+MarkviewPalette1Bg = bg=#212329
+MarkviewPalette1Fg = fg=#e0e1e9
+MarkviewPalette1Sign = fg=#e0e1e9
+MarkviewPalette2 = bg=#212329 fg=#e0e1e9
+MarkviewPalette2Bg = bg=#212329
+MarkviewPalette2Fg = fg=#e0e1e9
+MarkviewPalette2Sign = fg=#e0e1e9
+MarkviewPalette3 = bg=#212329 fg=#e0e1e9
+MarkviewPalette3Bg = bg=#212329
+MarkviewPalette3Fg = fg=#e0e1e9
+MarkviewPalette3Sign = fg=#e0e1e9
+MarkviewPalette4 = bg=#212329 fg=#e0e1e9
+MarkviewPalette4Bg = bg=#212329
+MarkviewPalette4Fg = fg=#e0e1e9
+MarkviewPalette4Sign = fg=#e0e1e9
+MarkviewPalette5 = bg=#212329 fg=#e0e1e9
+MarkviewPalette5Bg = bg=#212329
+MarkviewPalette5Fg = fg=#e0e1e9
+MarkviewPalette5Sign = fg=#e0e1e9
+MarkviewPalette6 = bg=#212329 fg=#e0e1e9
+MarkviewPalette6Bg = bg=#212329
+MarkviewPalette6Fg = fg=#e0e1e9
+MarkviewPalette6Sign = fg=#e0e1e9
+MarkviewPalette7 = bg=#212329 fg=#e0e1e9
+MarkviewPalette7Bg = bg=#212329
+MarkviewPalette7Fg = fg=#e0e1e9
+MarkviewPalette7Sign = fg=#e0e1e9
+MarkviewSubscript -> MarkviewPalette3Fg
+MarkviewSuperscript -> MarkviewPalette6Fg
+MarkviewTableAlignCenter -> @markup.heading
+MarkviewTableAlignLeft -> @markup.heading
+MarkviewTableAlignRight -> @markup.heading
+MarkviewTableBorder -> MarkviewPalette5Fg
+MarkviewTableHeader -> @markup.heading
+MasonBackdrop = bg=#000000
+MasonError -> ErrorMsg
+MasonHeader = bg=#dca561 bold fg=#222222
+MasonHeaderSecondary = bg=#56b6c2 bold fg=#222222
+MasonHeading = bold
+MasonHighlight = fg=#56b6c2
+MasonHighlightBlock = bg=#56b6c2 fg=#222222
+MasonHighlightBlockBold = bg=#56b6c2 bold fg=#222222
+MasonHighlightBlockBoldSecondary = bg=#dca561 bold fg=#222222
+MasonHighlightBlockSecondary = bg=#dca561 fg=#222222
+MasonHighlightSecondary = fg=#dca561
+MasonLink -> MasonHighlight
+MasonMuted = fg=#888888
+MasonMutedBlock = bg=#888888 fg=#222222
+MasonMutedBlockBold = bg=#888888 bold fg=#222222
+MasonNormal -> NormalFloat
+MasonWarning -> WarningMsg
+NeogitActiveItem = bg=#74cecd bold fg=#14161b
+NeogitBisecting -> NeogitSectionHeader
+NeogitBranch = bold fg=#e0e2ea
+NeogitBranchHead = bold fg=#e0e2ea underline
+NeogitChangeAAstaged -> NeogitChangeUnmerged
+NeogitChangeAAunstaged -> NeogitChangeUnmerged
+NeogitChangeAAuntracked -> NeogitChangeUnmerged
+NeogitChangeAUstaged -> NeogitChangeUnmerged
+NeogitChangeAUunstaged -> NeogitChangeUnmerged
+NeogitChangeAUuntracked -> NeogitChangeUnmerged
+NeogitChangeAdded = bold fg=#93ca9d italic
+NeogitChangeAstaged -> NeogitChangeAdded
+NeogitChangeAunstaged -> NeogitChangeAdded
+NeogitChangeAuntracked -> NeogitChangeAdded
+NeogitChangeCopied = bold fg=#b8b9c0 italic
+NeogitChangeCstaged -> NeogitChangeCopied
+NeogitChangeCunstaged -> NeogitChangeCopied
+NeogitChangeCuntracked -> NeogitChangeCopied
+NeogitChangeDDstaged -> NeogitChangeUnmerged
+NeogitChangeDDunstaged -> NeogitChangeUnmerged
+NeogitChangeDDuntracked -> NeogitChangeUnmerged
+NeogitChangeDUstaged -> NeogitChangeUnmerged
+NeogitChangeDUunstaged -> NeogitChangeUnmerged
+NeogitChangeDUuntracked -> NeogitChangeUnmerged
+NeogitChangeDeleted = bold fg=#d19d98 italic
+NeogitChangeDstaged -> NeogitChangeDeleted
+NeogitChangeDunstaged -> NeogitChangeDeleted
+NeogitChangeDuntracked -> NeogitChangeDeleted
+NeogitChangeModified = bold fg=#b8b9c0 italic
+NeogitChangeMstaged -> NeogitChangeModified
+NeogitChangeMunstaged -> NeogitChangeModified
+NeogitChangeMuntracked -> NeogitChangeModified
+NeogitChangeNewFile = bold fg=#93ca9d italic
+NeogitChangeNstaged -> NeogitChangeNewFile
+NeogitChangeNunstaged -> NeogitChangeNewFile
+NeogitChangeNuntracked -> NeogitChangeNewFile
+NeogitChangeRenamed = bold fg=#b8b9c0 italic
+NeogitChangeRstaged -> NeogitChangeRenamed
+NeogitChangeRunstaged -> NeogitChangeRenamed
+NeogitChangeRuntracked -> NeogitChangeRenamed
+NeogitChangeTstaged -> NeogitChangeUpdated
+NeogitChangeTunstaged -> NeogitChangeUpdated
+NeogitChangeUAstaged -> NeogitChangeUnmerged
+NeogitChangeUAunstaged -> NeogitChangeUnmerged
+NeogitChangeUAuntracked -> NeogitChangeUnmerged
+NeogitChangeUDstaged -> NeogitChangeUnmerged
+NeogitChangeUDunstaged -> NeogitChangeUnmerged
+NeogitChangeUDuntracked -> NeogitChangeUnmerged
+NeogitChangeUUstaged -> NeogitChangeUnmerged
+NeogitChangeUUunstaged -> NeogitChangeUnmerged
+NeogitChangeUUuntracked -> NeogitChangeUnmerged
+NeogitChangeUnmerged = bold fg=#babcc2 italic
+NeogitChangeUntrackedstaged = -
+NeogitChangeUntrackedunstaged = -
+NeogitChangeUntrackeduntracked = -
+NeogitChangeUpdated = bold fg=#74cecd italic
+NeogitChangeUstaged -> NeogitChangeUpdated
+NeogitChangeUunstaged -> NeogitChangeUpdated
+NeogitChangeUuntracked -> NeogitChangeUpdated
+NeogitCommandCodeError -> Error
+NeogitCommandCodeNormal -> String
+NeogitCommandText -> NeogitSubtleText
+NeogitCommandTime -> NeogitSubtleText
+NeogitCommitViewDescription -> String
+NeogitCommitViewHeader = bg=#b8b9c0 fg=#14161b
+NeogitCursorLine -> CursorLine
+NeogitCursorLineNr -> CursorLineNr
+NeogitDiffAdd = bg=#005523 fg=#93ca9d
+NeogitDiffAddCursor = bg=#181a1f fg=#b3f6c0
+NeogitDiffAddHighlight = bg=#005523 fg=#b3f6c0
+NeogitDiffAddInline = bg=#45c55e bold fg=#005523
+NeogitDiffAdditions = fg=#93ca9d
+NeogitDiffContext = bg=#181a1f
+NeogitDiffContextCursor = bg=#181a1f
+NeogitDiffContextHighlight = bg=#23252a
+NeogitDiffDelete = bg=#66413d fg=#d19d98
+NeogitDiffDeleteCursor = bg=#181a1f fg=#ffc0b9
+NeogitDiffDeleteHighlight = bg=#66413d fg=#ffc0b9
+NeogitDiffDeleteInline = bg=#ff6a59 bold fg=#14161b
+NeogitDiffDeletions = fg=#d19d98
+NeogitDiffHeader = bg=#2e3034 bold fg=#e0e2ea
+NeogitDiffHeaderHighlight = bg=#2e3034 bold fg=#8cf8f7
+NeogitFilePath = fg=#e0e2ea italic
+NeogitFloatBorder -> NeogitNormalFloat
+NeogitFloatHeader = bg=#14161b bold
+NeogitFloatHeaderHighlight = bg=#23252a bold fg=#e0e2ea
+NeogitFold = -
+NeogitFoldColumn = -
+NeogitGraphAuthor = fg=#8cf8f7
+NeogitGraphBlue = fg=#e0e2ea
+NeogitGraphBoldBlue = bold fg=#e0e2ea
+NeogitGraphBoldCyan = bold fg=#e0e2ea
+NeogitGraphBoldGray = bold fg=#727376
+NeogitGraphBoldGreen = bold fg=#b3f6c0
+NeogitGraphBoldOrange = bold fg=#8cf8f7
+NeogitGraphBoldPurple = bold fg=#e0e2ea
+NeogitGraphBoldRed = bold fg=#ffc0b9
+NeogitGraphBoldWhite = bold fg=#fcfcfc
+NeogitGraphBoldYellow = bold fg=#e0e2ea
+NeogitGraphCyan = fg=#e0e2ea
+NeogitGraphGray = fg=#727376
+NeogitGraphGreen = fg=#b3f6c0
+NeogitGraphOrange = fg=#8cf8f7
+NeogitGraphPurple = fg=#e0e2ea
+NeogitGraphRed = fg=#ffc0b9
+NeogitGraphWhite = fg=#fcfcfc
+NeogitGraphYellow = fg=#e0e2ea
+NeogitHunkHeader = bg=#727376 bold fg=#14161b
+NeogitHunkHeaderCursor = bg=#e6e7ee bold fg=#14161b
+NeogitHunkHeaderHighlight = bg=#e6e7ee bold fg=#14161b
+NeogitHunkMergeHeader = bg=#727376 bold fg=#23252a
+NeogitHunkMergeHeaderCursor = bg=#b8b9c0 bold fg=#14161b
+NeogitHunkMergeHeaderHighlight = bg=#b8b9c0 bold fg=#14161b
+NeogitMerging -> NeogitSectionHeader
+NeogitNormal -> Normal
+NeogitNormalFloat -> NeogitNormal
+NeogitObjectId -> NeogitSubtleText
+NeogitPicking -> NeogitSectionHeader
+NeogitPopupActionDisabled -> NeogitSubtleText
+NeogitPopupActionKey = fg=#e0e2ea
+NeogitPopupBold = bold
+NeogitPopupBranchName -> String
+NeogitPopupConfigDisabled -> NeogitSubtleText
+NeogitPopupConfigEnabled -> SpecialChar
+NeogitPopupConfigKey = fg=#e0e2ea
+NeogitPopupOptionDisabled -> NeogitSubtleText
+NeogitPopupOptionEnabled -> SpecialChar
+NeogitPopupOptionKey = fg=#e0e2ea
+NeogitPopupSectionTitle -> Function
+NeogitPopupSwitchDisabled -> NeogitSubtleText
+NeogitPopupSwitchEnabled -> SpecialChar
+NeogitPopupSwitchKey = fg=#e0e2ea
+NeogitRebaseDone -> NeogitSubtleText
+NeogitRebasing -> NeogitSectionHeader
+NeogitRecentcommits -> NeogitSectionHeader
+NeogitRemote = bold fg=#b3f6c0
+NeogitReverting -> NeogitSectionHeader
+NeogitSectionHeader = bold fg=#b8b9c0
+NeogitSectionHeaderCount = -
+NeogitSignColumn = -
+NeogitSignatureBad -> NeogitGraphBoldRed
+NeogitSignatureGood -> NeogitGraphGreen
+NeogitSignatureGoodExpired -> NeogitGraphOrange
+NeogitSignatureGoodExpiredKey -> NeogitGraphYellow
+NeogitSignatureGoodRevokedKey -> NeogitGraphRed
+NeogitSignatureGoodUnknown -> NeogitGraphBlue
+NeogitSignatureMissing -> NeogitGraphPurple
+NeogitSignatureNone -> NeogitSubtleText
+NeogitStagedchanges -> NeogitSectionHeader
+NeogitStash -> NeogitSubtleText
+NeogitStashes -> NeogitSectionHeader
+NeogitStatusHEAD = -
+NeogitSubtleText -> Comment
+NeogitTagDistance = fg=#e0e2ea
+NeogitTagName = fg=#e0e2ea
+NeogitUnmergedInto = bold fg=#b8b9c0
+NeogitUnmergedchanges -> NeogitSectionHeader
+NeogitUnpulledFrom = bold fg=#b8b9c0
+NeogitUnpulledchanges -> NeogitSectionHeader
+NeogitUnpushedTo = bold fg=#b8b9c0
+NeogitUnpushedchanges -> NeogitSectionHeader
+NeogitUnstagedchanges -> NeogitSectionHeader
+NeogitUntrackedfiles -> NeogitSectionHeader
+NeogitWinSeparator -> WinSeparator
+SnacksBackdrop = bg=#000000
+SnacksDashboardDesc -> Special
+SnacksDashboardDir -> NonText
+SnacksDashboardFile -> Special
+SnacksDashboardFooter -> Title
+SnacksDashboardHeader -> Title
+SnacksDashboardIcon -> Special
+SnacksDashboardKey -> Number
+SnacksDashboardNormal -> Normal
+SnacksDashboardSpecial -> Special
+SnacksDashboardTerminal -> SnacksDashboardNormal
+SnacksDashboardTitle -> Title
+SnacksDim -> DiagnosticUnnecessary
+SnacksFooter -> FloatFooter
+SnacksFooterDesc -> DiagnosticInfo
+SnacksFooterKey -> DiagnosticVirtualTextInfo
+SnacksIndent -> NonText
+SnacksIndent1 -> DiagnosticInfo
+SnacksIndent2 -> DiagnosticHint
+SnacksIndent3 -> DiagnosticWarn
+SnacksIndent4 -> DiagnosticError
+SnacksIndent5 -> DiagnosticInfo
+SnacksIndent6 -> DiagnosticHint
+SnacksIndent7 -> DiagnosticWarn
+SnacksIndent8 -> DiagnosticError
+SnacksIndentBlank -> SnacksIndent
+SnacksIndentChunk -> SnacksIndentScope
+SnacksIndentScope -> Special
+SnacksInputBorder -> DiagnosticInfo
+SnacksInputIcon -> DiagnosticHint
+SnacksInputNormal -> Normal
+SnacksInputPrompt -> SnacksInputTitle
+SnacksInputTitle -> DiagnosticInfo
+SnacksNormal -> NormalFloat
+SnacksNormalNC -> NormalFloat
+SnacksNotifierBorderDebug -> NonText
+SnacksNotifierBorderError -> DiagnosticError
+SnacksNotifierBorderInfo -> DiagnosticInfo
+SnacksNotifierBorderTrace -> NonText
+SnacksNotifierBorderWarn -> DiagnosticWarn
+SnacksNotifierDebug -> Normal
+SnacksNotifierError -> Normal
+SnacksNotifierFooterDebug -> NonText
+SnacksNotifierFooterError -> DiagnosticError
+SnacksNotifierFooterInfo -> DiagnosticInfo
+SnacksNotifierFooterTrace -> NonText
+SnacksNotifierFooterWarn -> DiagnosticWarn
+SnacksNotifierHistory -> Normal
+SnacksNotifierHistoryDateTime -> Special
+SnacksNotifierHistoryTitle -> Title
+SnacksNotifierIconDebug -> NonText
+SnacksNotifierIconError -> DiagnosticSignError
+SnacksNotifierIconInfo -> DiagnosticSignInfo
+SnacksNotifierIconTrace -> NonText
+SnacksNotifierIconWarn -> DiagnosticSignWarn
+SnacksNotifierInfo -> Normal
+SnacksNotifierMinimal -> NormalFloat
+SnacksNotifierTitleDebug -> NonText
+SnacksNotifierTitleError -> DiagnosticError
+SnacksNotifierTitleInfo -> DiagnosticInfo
+SnacksNotifierTitleTrace -> NonText
+SnacksNotifierTitleWarn -> DiagnosticWarn
+SnacksNotifierTrace -> Normal
+SnacksNotifierWarn -> Normal
+SnacksPickerAuEvent -> Constant
+SnacksPickerAuGroup -> Type
+SnacksPickerAuPattern -> String
+SnacksPickerBold -> Bold
+SnacksPickerBufFlags -> NonText
+SnacksPickerBufNr -> Number
+SnacksPickerBufType -> Function
+SnacksPickerCmd -> Function
+SnacksPickerCmdBuiltin -> @constructor
+SnacksPickerCode -> @markup.raw.markdown_inline
+SnacksPickerCol -> LineNr
+SnacksPickerComment -> Comment
+SnacksPickerDelim -> Delimiter
+SnacksPickerDesc -> Comment
+SnacksPickerDiagnosticCode -> Special
+SnacksPickerDiagnosticSource -> Comment
+SnacksPickerDimmed -> Conceal
+SnacksPickerDir -> NonText
+SnacksPickerDirectory -> Directory
+SnacksPickerFile = -
+SnacksPickerFileType -> DiagnosticHint
+SnacksPickerGitAuthor -> Constant
+SnacksPickerGitBranch -> Title
+SnacksPickerGitBranchCurrent -> Number
+SnacksPickerGitBreaking -> Error
+SnacksPickerGitCommit -> @variable.builtin
+SnacksPickerGitDate -> Special
+SnacksPickerGitDetached -> DiagnosticWarn
+SnacksPickerGitIssue -> Number
+SnacksPickerGitScope -> Italic
+SnacksPickerGitStatus -> Special
+SnacksPickerGitStatusAdded -> Added
+SnacksPickerGitStatusCopied -> SnacksPickerGitStatus
+SnacksPickerGitStatusDeleted -> Removed
+SnacksPickerGitStatusIgnored -> NonText
+SnacksPickerGitStatusModified -> DiagnosticWarn
+SnacksPickerGitStatusRenamed -> SnacksPickerGitStatus
+SnacksPickerGitStatusStaged -> DiagnosticHint
+SnacksPickerGitStatusUnmerged -> DiagnosticError
+SnacksPickerGitStatusUntracked -> NonText
+SnacksPickerGitType -> Title
+SnacksPickerIcon -> Special
+SnacksPickerIconArray -> @punctuation.bracket
+SnacksPickerIconBoolean -> @boolean
+SnacksPickerIconCategory -> @module
+SnacksPickerIconClass -> @type
+SnacksPickerIconConstant -> @constant
+SnacksPickerIconConstructor -> @constructor
+SnacksPickerIconEnum -> @lsp.type.enum
+SnacksPickerIconEnumMember -> @lsp.type.enumMember
+SnacksPickerIconEvent -> Special
+SnacksPickerIconField -> @variable.member
+SnacksPickerIconFile -> Normal
+SnacksPickerIconFunction -> @function
+SnacksPickerIconInterface -> @lsp.type.interface
+SnacksPickerIconKey -> @lsp.type.keyword
+SnacksPickerIconMethod -> @function.method
+SnacksPickerIconModule -> @module
+SnacksPickerIconName -> @keyword
+SnacksPickerIconNamespace -> @module
+SnacksPickerIconNull -> @constant.builtin
+SnacksPickerIconNumber -> @number
+SnacksPickerIconObject -> @constant
+SnacksPickerIconOperator -> @operator
+SnacksPickerIconPackage -> @module
+SnacksPickerIconProperty -> @property
+SnacksPickerIconSource -> @constant
+SnacksPickerIconString -> @string
+SnacksPickerIconStruct -> @lsp.type.struct
+SnacksPickerIconTypeParameter -> @lsp.type.typeParameter
+SnacksPickerIconVariable -> @variable
+SnacksPickerIdx -> Number
+SnacksPickerInputSearch -> @keyword
+SnacksPickerItalic -> Italic
+SnacksPickerKeymapLhs -> Special
+SnacksPickerKeymapMode -> Number
+SnacksPickerKeymapNowait -> @variable.builtin
+SnacksPickerKeymapRhs -> NonText
+SnacksPickerLabel -> SnacksPickerSpecial
+SnacksPickerLink -> Comment
+SnacksPickerLinkBroken -> DiagnosticError
+SnacksPickerLspAttached -> DiagnosticWarn
+SnacksPickerLspAttachedBuf -> DiagnosticInfo
+SnacksPickerLspDisabled -> DiagnosticWarn
+SnacksPickerLspEnabled -> Special
+SnacksPickerLspUnavailable -> DiagnosticError
+SnacksPickerManPage -> Special
+SnacksPickerManSection -> Number
+SnacksPickerMatch -> Special
+SnacksPickerPathHidden -> NonText
+SnacksPickerPathIgnored -> NonText
+SnacksPickerPickWin -> Search
+SnacksPickerPickWinCurrent -> CurSearch
+SnacksPickerPrompt -> Special
+SnacksPickerRegister -> Number
+SnacksPickerRow -> String
+SnacksPickerRule -> @punctuation.special.markdown
+SnacksPickerSearch -> Search
+SnacksPickerSelected -> Number
+SnacksPickerSpecial -> Special
+SnacksPickerSpinner -> Special
+SnacksPickerTime -> Special
+SnacksPickerToggle -> DiagnosticVirtualTextInfo
+SnacksPickerToggleFollow -> SnacksPickerToggle
+SnacksPickerToggleHidden -> SnacksPickerToggle
+SnacksPickerToggleIgnored -> SnacksPickerToggle
+SnacksPickerToggleModified -> SnacksPickerToggle
+SnacksPickerToggleRegex -> SnacksPickerToggle
+SnacksPickerTotals -> NonText
+SnacksPickerTree -> LineNr
+SnacksPickerUndoAdded -> Added
+SnacksPickerUndoCurrent -> @variable.builtin
+SnacksPickerUndoRemoved -> Removed
+SnacksPickerUndoSaved -> Special
+SnacksPickerUnselected -> NonText
+SnacksScratchTitle -> FloatTitle
+SnacksTitle -> FloatTitle
+SnacksWinBar -> Title
+SnacksWinBarNC -> SnacksWinBar
+SnacksWinKey -> Keyword
+SnacksWinKeyDesc -> Function
+SnacksWinKeySep -> NonText
+SnacksWinSeparator -> WinSeparator
+SnacksZenIcon -> DiagnosticWarn
+TodoBgFIX = bg=#ffc0b9 bold fg=#14161b
+TodoBgHACK = bg=#fce094 bold fg=#14161b
+TodoBgNOTE = bg=#a6dbff bold fg=#14161b
+TodoBgPERF = bg=#a6dbff bold fg=#14161b
+TodoBgTEST = bg=#a6dbff bold fg=#14161b
+TodoBgTODO = bg=#8cf8f7 bold fg=#14161b
+TodoBgWARN = bg=#fce094 bold fg=#14161b
+TodoFgFIX = fg=#ffc0b9
+TodoFgHACK = fg=#fce094
+TodoFgNOTE = fg=#a6dbff
+TodoFgPERF = fg=#a6dbff
+TodoFgTEST = fg=#a6dbff
+TodoFgTODO = fg=#8cf8f7
+TodoFgWARN = fg=#fce094
+TodoSignFIX = fg=#ffc0b9
+TodoSignHACK = fg=#fce094
+TodoSignNOTE = fg=#a6dbff
+TodoSignPERF = fg=#a6dbff
+TodoSignTEST = fg=#a6dbff
+TodoSignTODO = fg=#8cf8f7
+TodoSignWARN = fg=#fce094
+TreesitterContext -> NormalFloat
+TreesitterContextBottom -> NONE
+TreesitterContextLineNumber -> LineNr
+TreesitterContextLineNumberBottom -> TreesitterContextBottom
+TreesitterContextSeparator -> FloatBorder
+WhichKey -> Function
+WhichKeyBorder -> FloatBorder
+WhichKeyDesc -> Identifier
+WhichKeyGroup -> Keyword
+WhichKeyIcon -> @markup.link
+WhichKeyIconAzure -> Function
+WhichKeyIconBlue -> DiagnosticInfo
+WhichKeyIconCyan -> DiagnosticHint
+WhichKeyIconGreen -> DiagnosticOk
+WhichKeyIconGrey -> Normal
+WhichKeyIconOrange -> DiagnosticWarn
+WhichKeyIconPurple -> Constant
+WhichKeyIconRed -> DiagnosticError
+WhichKeyIconYellow -> DiagnosticWarn
+WhichKeyNormal -> NormalFloat
+WhichKeySeparator -> Comment
+WhichKeyTitle -> FloatTitle
+WhichKeyValue -> Comment
