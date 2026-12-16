@@ -210,11 +210,11 @@ local roles = {
   "fg", "fg_dim", "fg_muted", "linenr", "comment",
   "keyword", "func", "type", "string", "number", "constant", "macro", "lifetime", "param",
   "field", "namespace", "escape", "operator", "punct",
-  "error", "warn", "info", "hint", "git_add", "git_change", "git_delete",
+  "error", "warn", "info", "hint", "bright_magenta", "git_add", "git_change", "git_delete",
   "diff_add_bg", "diff_change_bg", "diff_delete_bg", "diff_text_bg",
 }
 
-check("the palette has exactly the 37 roles, each a #rrggbb colour", function()
+check("the palette has exactly the documented roles, each a #rrggbb colour", function()
     local raw = dofile(palette_file)
     local known = { none = true }
     for _, role in ipairs(roles) do
@@ -551,6 +551,33 @@ check("LSP semantic token types are all defined, rust-analyzer's included", func
     end
     if not hl["@lsp.mod.deprecated"] then
         problem("@lsp.mod.deprecated")
+    end
+end)
+
+check("Rust lifetimes and labels share their own colour across highlighters", function()
+    for _, name in ipairs({
+        "rustLifetime",
+        "rustLabel",
+        "@lifetime.rust",
+        "@label",
+        "@lsp.type.lifetime",
+        "@lsp.type.label",
+    }) do
+        if resolve(hl, name).fg ~= palette.lifetime then
+            problem("%s should use lifetime", name)
+        end
+    end
+    if palette.lifetime == palette.keyword then
+        problem("lifetimes share a colour with keywords")
+    end
+    -- Keep deep mint distinct from the other greens and warning gold in both themes.
+    for _, role in ipairs({ "string", "escape", "warn" }) do
+        if contrast(palette.lifetime, palette[role]) < 1.3 then
+            problem("lifetimes are too close in brightness to %s", role)
+        end
+    end
+    if vim.g.terminal_color_13 ~= palette.bright_magenta or palette.bright_magenta == palette.lifetime then
+        problem("ANSI bright magenta should be independent of lifetimes")
     end
 end)
 

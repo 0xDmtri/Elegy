@@ -60,7 +60,7 @@ return function(c)
         c.string,
         c.number,
         c.constant,
-        c.lifetime,
+        c.bright_magenta,
     }
     for n = 0, 7 do
         local color = colors[n]

@@ -20,7 +20,7 @@ return function(c, o)
         ["@constant.macro"] = "Macro",
         ["@module"] = { fg = c.namespace },
         ["@module.builtin"] = { fg = c.namespace },
-        ["@label"] = { fg = c.lifetime },
+        ["@label"] = "Label",
 
         -- Literals
         ["@string"] = "String",
@@ -122,6 +122,7 @@ return function(c, o)
 
         -- Language specifics
         ["@constructor.lua"] = "Delimiter", -- the braces of a table
+        ["@lifetime.rust"] = "@label",
         ["@punctuation.special.rust"] = { fg = c.macro }, -- `#` of an attribute, `$` in macro_rules
         ["@markup.heading.1.delimiter.vimdoc"] = { fg = c.border },
         ["@markup.heading.2.delimiter.vimdoc"] = { fg = c.border },

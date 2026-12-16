@@ -32,7 +32,7 @@ Day uses [the same car](references.md) as [Night](palette.md). The canvas is the
 | `number` | `#9d4518` | Numbers and suffixes | E orange behind spokes with H peach |
 | `constant` | `#84365e` | Constants, booleans and variants | Hood pink in D rear lamp shade |
 | `macro` | `#ac2857` | Macros and decorators | Red decal mixed with B tentacle |
-| `lifetime` | `#853b99` | Lifetimes and labels | Mirror stripe in violet shade |
+| `lifetime` | `#004935` | Lifetimes and labels | Night’s deep mint darkened for the pearl background |
 | `param` | `#49445d` | Parameters | Side glass with violet stripe |
 | `field` | `#403748` | Fields | Wheel with a trace of hood pink |
 | `namespace` | `#545570` | Modules | Seat with splitter shadow |
@@ -48,6 +48,7 @@ Day uses [the same car](references.md) as [Night](palette.md). The canvas is the
 | `warn` | `#7d5700` | Warnings, prefix and active search | C and G yellow lamps in bronze shade |
 | `info` | `#165ca0` | Information | Blue underglow mixed with lens cyan |
 | `hint` | `#42645d` | Hints | Hood green cooled with glass gray |
+| `bright_magenta` | `#853b99` | ANSI 13 and Markview accent 7 | Mirror stripe in violet shade |
 | `git_add` | `#146735` | Added lines | F bumper shadow with fender cyan |
 | `git_change` | `#394eb0` | Changed lines | D and E underglow on graphite |
 | `git_delete` | `#b3283c` | Deleted lines | Side decal in wheel shade |

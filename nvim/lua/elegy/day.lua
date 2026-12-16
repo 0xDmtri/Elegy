@@ -1,4 +1,4 @@
--- Elegy Day: the same 37 roles as palette.lua (Night), with the colours of
+-- Elegy Day: the same roles as palette.lua (Night), with the colours of
 -- docs/day.md. The theme uses this table while 'background' is light. Same
 -- shape as palette.lua, so either can be handed to the highlight groups and to
 -- groups/terminal.lua. scripts/check.lua fails when this table and docs/day.md
@@ -30,7 +30,7 @@ local day = {
     number = "#9d4518", -- numbers and suffixes
     constant = "#84365e", -- constants, booleans and variants
     macro = "#ac2857", -- macros and decorators
-    lifetime = "#853b99", -- lifetimes and labels
+    lifetime = "#004935", -- deep mint for lifetimes and labels
     param = "#49445d", -- parameters
     field = "#403748", -- fields
     namespace = "#545570", -- modules
@@ -43,6 +43,7 @@ local day = {
     warn = "#7d5700", -- warnings, prefix and active search
     info = "#165ca0", -- information
     hint = "#42645d", -- hints
+    bright_magenta = "#853b99", -- ANSI 13 and Markview's seventh accent
     git_add = "#146735", -- added lines
     git_change = "#394eb0", -- changed lines
     git_delete = "#b3283c", -- deleted lines

@@ -32,7 +32,7 @@ Use the [GTA Base car](references.md) as the color reference. Keep the exact pea
 | `number` | `#f7a77a` | Numbers, floats, numeric suffixes | E orange behind the wheel spokes mixed with H peach illustration |
 | `constant` | `#f6bbdc` | Constants, booleans, enum variants including `Some` and `None` | Hood pink in pearl light |
 | `macro` | `#ff91b8` | Macros, attributes, decorators | Red decal mixed with door pink |
-| `lifetime` | `#d78ffb` | Lifetimes and labels | Violet stripe near mirror |
+| `lifetime` | `#64c7a1` | Lifetimes and labels | Deep mint inspired by the cyan fender and green bumper, darker than escapes |
 | `param` | `#cfccdc` | Parameters | Wing silver and pearl |
 | `field` | `#dcd5e3` | Fields and properties | Pearl with a trace of door violet |
 | `namespace` | `#b4b5c9` | Modules and qualifiers | Silver wing shaded by side glass |
@@ -50,6 +50,7 @@ Prefer upright keywords. Keep the italic option for comments. Avoid recoloring e
 | `warn` | `#f4d568` | Warning | C and G yellow lamps warmed by D road light |
 | `info` | `#71aeff` | Information | D underglow lifted toward the lens cyan |
 | `hint` | `#9ec1ad` | Hint | Hood green cooled with seat gray |
+| `bright_magenta` | `#d78ffb` | ANSI 13 and Markview accent 7 | Violet stripe near mirror |
 | `git_add` | `#8bd77c` | Added line sign | Bumper green |
 | `git_change` | `#758dff` | Changed line sign | Blue outer edge of E underglow, lifted toward the center |
 | `git_delete` | `#f66475` | Deleted line sign | Red side decal and D rear lamp |
@@ -67,7 +68,7 @@ Ghostty and Neovim’s `:terminal` use the same 16 ANSI slots. The two rows are 
 | ANSI | Black | Red | Green | Yellow | Blue | Magenta | Cyan | White |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0–7 | `bg_surface` | `error` | `git_add` | `warn` | `git_change` | `keyword` | `func` | `fg_dim` |
-| 8–15 | `comment` | `macro` | `string` | `number` | `info` | `lifetime` | `escape` | `fg` |
+| 8–15 | `comment` | `macro` | `string` | `number` | `info` | `bright_magenta` | `escape` | `fg` |
 
 Ghostty uses `fg` on `bg_base`, reverses that pair for the cursor and uses `fg` on `bg_selection` for selections. Like Neovim, it shows regular search hits on a 30% `warn` tint over `bg_base` and the focused hit in `bg_base` on `warn`. A `border` divider and a `bg_dim` overlay distinguish splits without changing the configured opacity.
 

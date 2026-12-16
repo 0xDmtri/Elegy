@@ -26,6 +26,8 @@ return function(c, o)
         Repeat = "Keyword",
         Exception = "Keyword",
         Label = { fg = c.lifetime },
+        rustLifetime = "Label",
+        rustLabel = "Label",
         Operator = { fg = c.operator },
 
         PreProc = { fg = c.macro },

@@ -18,7 +18,7 @@ return function(c)
         c.string, -- bright green
         c.number, -- bright yellow
         c.info, -- bright blue
-        c.lifetime, -- bright magenta
+        c.bright_magenta, -- bright magenta
         c.escape, -- bright cyan
         c.fg, -- bright white
     }

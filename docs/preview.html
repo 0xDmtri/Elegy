@@ -11,6 +11,7 @@
   --fg: #eae6eb; --secondary: #c5c3cf; --muted: #a0a0b4; --line: #706e84;
   --keyword: #f181e6; --func: #76d5e6; --type: #bca6fc; --string: #95e990;
   --number: #f7a77a; --constant: #f6bbdc; --macro: #ff91b8; --comment: #8e91a6;
+  --lifetime: #64c7a1;
   --error: #ff6472; --warn: #f4d568; --info: #71aeff; --hint: #9ec1ad;
   --punct: #9995ad; --operator: #bab6d1; --param: #cfccdc; --escape: #8ee8cb;
 }
@@ -20,6 +21,7 @@
   --fg: #312f3a; --secondary: #454755; --muted: #5d5b6f; --line: #817e91;
   --keyword: #a31388; --func: #006278; --type: #6240ad; --string: #256620;
   --number: #9d4518; --constant: #84365e; --macro: #ac2857; --comment: #666476;
+  --lifetime: #004935;
   --error: #bb1831; --warn: #7d5700; --info: #165ca0; --hint: #42645d;
   --punct: #68637c; --operator: #514b68; --param: #49445d; --escape: #00685b;
 }
@@ -56,6 +58,7 @@ pre { margin: 0; font: inherit; font-size: clamp(13px, 2vw, 16px); line-height: 
 i { font-style: normal; }
 .k { color: var(--keyword); } .f { color: var(--func); } .t { color: var(--type); }
 .s { color: var(--string); } .n { color: var(--number); } .c { color: var(--constant); }
+.lt { color: var(--lifetime); }
 .m { color: var(--macro); } .comment { color: var(--comment); font-style: italic; }
 .p { color: var(--punct); } .op { color: var(--operator); } .arg { color: var(--param); } .esc { color: var(--escape); }
 .status, footer { display: flex; align-items: center; gap: 2ch; flex-wrap: wrap; }
@@ -105,11 +108,14 @@ small { color: var(--muted); font-size: inherit; }
 <span class="line" data-n="3">    <i class="p">}</i></span>
 <span class="line" data-n="4"><i class="p">}</i></span>
 <span class="line" data-n="5"></span>
-<span class="line" data-n="6"><i class="k">fn</i> <i class="f">main</i><i class="p">() {</i></span>
-<span class="line" data-n="7">    <i class="k">if let</i> <i class="c">Some</i><i class="p">(</i>next<i class="p">)</i> <i class="op">=</i> <i class="f">shift_point</i><i class="p">(</i><i class="n">7_300</i><i class="p">,</i> <i class="n">3</i><i class="p">) {</i></span>
-<span class="line" data-n="8">        <i class="m">println!</i><i class="p">(</i><i class="s">"Shift to gear </i><i class="esc">{next}</i><i class="s">"</i><i class="p">);</i></span>
-<span class="line" data-n="9">    <i class="p">}</i></span>
-<span class="line" data-n="10"><i class="p">}</i></span></pre>
+<span class="line" data-n="6"><i class="k">fn</i> <i class="f">drive</i><i class="p">&lt;</i><i class="lt">'a</i><i class="p">&gt;(</i><i class="arg">readings</i><i class="p">:</i> <i class="op">&amp;</i><i class="lt">'a</i> <i class="p">[</i><i class="t">u32</i><i class="p">]) {</i></span>
+<span class="line" data-n="7">    <i class="lt">'outer</i><i class="p">:</i> <i class="k">for</i> <i class="op">&amp;</i>rpm <i class="k">in</i> <i class="arg">readings</i> <i class="p">{</i></span>
+<span class="line" data-n="8">        <i class="k">let</i> <i class="c">Some</i><i class="p">(</i>next<i class="p">)</i> <i class="op">=</i> <i class="f">shift_point</i><i class="p">(</i>rpm<i class="p">,</i> <i class="n">3</i><i class="p">)</i> <i class="k">else</i> <i class="p">{</i></span>
+<span class="line" data-n="9">            <i class="k">continue</i> <i class="lt">'outer</i><i class="p">;</i></span>
+<span class="line" data-n="10">        <i class="p">};</i></span>
+<span class="line" data-n="11">        <i class="m">println!</i><i class="p">(</i><i class="s">"Shift to gear </i><i class="esc">{next}</i><i class="s">"</i><i class="p">);</i></span>
+<span class="line" data-n="12">    <i class="p">}</i></span>
+<span class="line" data-n="13"><i class="p">}</i></span></pre>
 </section>
 <div class="status"><strong>NORMAL</strong><span>master</span><span>src/main.rs</span><span class="right">rust</span><span>7:9</span></div>
 </div>
