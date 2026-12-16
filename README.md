@@ -1,6 +1,6 @@
 # Elegy
 
-Two palettes for **[Ghostty](#ghostty), [tmux](#tmux) and [Neovim](#neovim)**,
+Two palettes for **[Ghostty](#ghostty), [tmux](#tmux), [Codex](#codex) and [Neovim](#neovim)**,
 inspired by [Yago’s ’90 Elegy](docs/references.md) in GTA VI. Night puts
 pearl lettering on graphite. Day uses the pearl roof as paper and the front
 wheel as ink. The door magenta, lamp cyan and bumper green keep their roles.
@@ -10,7 +10,8 @@ wheel as ink. The door magenta, lamp cyan and bumper green keep their roles.
 | ![Day terminal and tmux](docs/screenshots/day-terminal.png) | ![Night terminal and tmux](docs/screenshots/terminal.png) |
 
 Each theme works independently. [lazy.nvim](#install) can install Elegy
-directly from GitHub. For Ghostty, tmux or the [offline preview](docs/preview.html),
+directly from GitHub. The Codex app imports a single line from either theme.
+For Ghostty, tmux, the Codex CLI or the [offline preview](docs/preview.html),
 clone the repository and run the shell commands from its root.
 
 ```sh
@@ -94,6 +95,45 @@ set-hook -g client-dark-theme  'source-file ~/.config/tmux/themes/elegy.conf'
 
 These need a terminal that reports appearance changes. Styles are global to
 the server, so if clients disagree the last event wins.
+
+## Codex
+
+### Desktop app
+
+![Codex app palette mockup with Night on the left and Day on the right](docs/screenshots/codex-app.png)
+
+*Color mockup for the desktop app. The CLI previews below use the live theme picker.*
+
+Open [Settings → Appearance](https://learn.chatgpt.com/docs/reference/settings#appearance).
+To save your current colors and fonts, use **Copy theme** before importing.
+Copy the whole line from [Day](codex/elegy-day.txt) into **Light theme → Import**
+and [Night](codex/elegy-night.txt) into **Dark theme → Import**.
+Choose **System** to switch between them automatically.
+
+The app uses door magenta for accents, lamp cyan for skills and the Git
+colors for additions and deletions. Both imports use an opaque sidebar
+and default fonts. Code blocks use the app’s built-in Xcode preset for
+Day and Catppuccin for Night.
+
+### CLI
+
+| Codex CLI · Day | Codex CLI · Night |
+| --- | --- |
+| ![Day diff in the Codex theme picker](docs/screenshots/day-codex.png) | ![Night diff in the Codex theme picker](docs/screenshots/codex.png) |
+
+Copy both TextMate themes from the repository root.
+
+```sh
+themes="${CODEX_HOME:-$HOME/.codex}/themes"
+mkdir -p "$themes"
+cp codex/elegy-day.tmTheme codex/elegy-night.tmTheme "$themes/"
+```
+
+In [Codex CLI](https://learn.chatgpt.com/docs/cli-customization#syntax-highlighting-and-themes),
+run `/theme`, type `elegy` and select `elegy-day` or `elegy-night` to match
+your terminal background. The CLI themes cover Markdown, code blocks and
+file diffs, including deep mint for Rust lifetimes and labels. The previews
+show the picker’s sample diff in Codex CLI 0.178.0 with Elegy terminal colors.
 
 ## Neovim
 
@@ -242,6 +282,7 @@ The theme ships `lualine.themes.elegy`. `theme = "auto"` picks it up; so does
 make test         # palette parity, Neovim checks and lazy.nvim smoke tests
 make test-ports   # native checks with Ghostty and tmux installed
 make ghostty      # regenerate both Ghostty themes after a palette change
+make codex        # regenerate both Codex app imports and CLI themes
 make check        # static palette checks and Neovim tests without plugins
 make smoke        # lazy.nvim with lualine and transparent.nvim
 make shots        # render Night in shots/
@@ -268,6 +309,5 @@ README and preview images only after both Night and Day render successfully.
 
 [Day](nvim/lua/elegy/day.lua) and [Night](nvim/lua/elegy/palette.lua) define
 the shared colors. `make check` compares them with the palette guides and
-offline preview, validates the standalone tmux colors and checks both
-Ghostty files against Neovim’s terminal colors. Only the Ghostty files are
-generated.
+offline preview, validates the standalone tmux colors and checks the generated
+Ghostty and Codex themes against the shared palettes.

@@ -306,6 +306,23 @@ check("Day and Night have the same roles, and no colour in common where it matte
     end
 end)
 
+check("the Codex app import targets the correct appearance and palette", function()
+    local path = vim.fs.joinpath(root, "codex", "elegy-" .. variant .. ".txt")
+    local json = assert(read(path):match("^codex%-theme%-v1:([^\n]+)\n$"), "expected a single Codex import line")
+    local import = vim.json.decode(json)
+    local theme = import.theme
+    if import.variant ~= background or import.codeThemeId ~= (day and "xcode" or "catppuccin") then
+        problem("unexpected Codex variant or syntax preset for %s", variant)
+    end
+    local semantic = { diffAdded = palette.git_add, diffRemoved = palette.git_delete, skill = palette.func }
+    if not vim.deep_equal(theme.semanticColors, semantic) then
+        problem("Codex diff or skill colours do not match the palette")
+    end
+    if theme.surface ~= palette.bg_base or theme.ink ~= palette.fg or theme.accent ~= palette.keyword then
+        problem("Codex background, foreground or accent does not match the palette")
+    end
+end)
+
 check("the standalone tmux theme uses the shared palette roles", function()
     local theme = assert(read(vim.fs.joinpath(root, tmux_theme)), "no " .. tmux_theme)
     local colors = {}

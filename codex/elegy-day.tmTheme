@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+  <key>name</key><string>Elegy Day</string>
+  <key>settings</key>
+  <array>
+    <dict>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#312f3a</string>
+        <key>background</key><string>#f6f3f5</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>codex.accent</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#a31388</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.heading</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#a31388</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.heading.2</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#006278</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.heading.3</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#6240ad</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.heading.4</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#256620</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.heading.5</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#9d4518</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.heading.6</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#84365e</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.inline.raw.string.markdown, markup.raw.inline.markdown</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#256620</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.underline.link</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#006278</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.list</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#514b68</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.quote</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#454755</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.bold, markup.italic</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#312f3a</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.inserted</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#146735</string>
+        <key>background</key><string>#e0f1e1</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.deleted</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#b3283c</string>
+        <key>background</key><string>#f9e5e9</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>markup.changed</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#394eb0</string>
+        <key>background</key><string>#e5e9fc</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>comment, punctuation.definition.comment</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#666476</string>
+        <key>fontStyle</key><string>italic</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>keyword, storage, variable.language, entity.name.tag</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#a31388</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>keyword.operator</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#514b68</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>punctuation</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#68637c</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>entity.name.function, support.function, variable.function</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#006278</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>entity.name.type, entity.name.class, entity.name.struct, entity.name.enum, entity.name.trait</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#6240ad</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>entity.name.impl, support.type, support.class, storage.type.primitive</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#6240ad</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>meta.function.parameters storage.type.rust, meta.function.return-type storage.type.rust</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#6240ad</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>meta.generic storage.type.rust, meta.struct storage.type.rust</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#6240ad</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>entity.name.namespace, entity.name.module</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#545570</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>entity.name.function.macro, entity.name.macro, support.macro, support.function.macro</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#ac2857</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>meta.annotation, meta.attribute, punctuation.definition.annotation</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#ac2857</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>storage.modifier.lifetime.rust, entity.name.label</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#004935</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>variable.parameter</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#49445d</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>variable.other.member, variable.other.property, entity.other.attribute-name</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#403748</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>constant, variable.other.constant, entity.name.constant</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#84365e</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>constant.numeric, storage.type.numeric</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#9d4518</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>string, constant.character, punctuation.definition.string, punctuation.definition.character</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#256620</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>constant.character.escape, string.regexp, constant.other.placeholder</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#00685b</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>invalid.illegal</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#bb1831</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>scope</key><string>invalid.deprecated</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#7d5700</string>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>

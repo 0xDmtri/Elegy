@@ -12,6 +12,7 @@
   --keyword: #f181e6; --func: #76d5e6; --type: #bca6fc; --string: #95e990;
   --number: #f7a77a; --constant: #f6bbdc; --macro: #ff91b8; --comment: #8e91a6;
   --lifetime: #64c7a1;
+  --git_add: #8bd77c; --git_delete: #f66475;
   --error: #ff6472; --warn: #f4d568; --info: #71aeff; --hint: #9ec1ad;
   --punct: #9995ad; --operator: #bab6d1; --param: #cfccdc; --escape: #8ee8cb;
 }
@@ -22,6 +23,7 @@
   --keyword: #a31388; --func: #006278; --type: #6240ad; --string: #256620;
   --number: #9d4518; --constant: #84365e; --macro: #ac2857; --comment: #666476;
   --lifetime: #004935;
+  --git_add: #146735; --git_delete: #b3283c;
   --error: #bb1831; --warn: #7d5700; --info: #165ca0; --hint: #42645d;
   --punct: #68637c; --operator: #514b68; --param: #49445d; --escape: #00685b;
 }
@@ -39,7 +41,8 @@ input { margin: 0; accent-color: var(--keyword); }
 .views label:has(:checked) { color: var(--keyword); background: var(--base); border-color: currentColor; }
 figure { display: none; margin: 0; }
 main:has(#editing:checked) .editing, main:has(#diff:checked) .diff, main:has(#quickfix:checked) .quickfix,
-main:has(#commit:checked) .commit, main:has(#terminal:checked) .terminal { display: block; }
+main:has(#commit:checked) .commit, main:has(#terminal:checked) .terminal,
+main:has(#codex:checked) .codex { display: block; }
 main:has(#rust:not(:checked)) .rust { display: none; }
 figure div { overflow-x: auto; }
 figure img { width: 100%; min-width: 690px; display: block; }
@@ -47,6 +50,12 @@ figcaption { color: var(--secondary); font-size: 13px; padding: 12px 24px; backg
 .day, :root:has(#day:checked) .night { display: none; }
 :root:has(#day:checked) .day { display: revert; }
 :root:has(#day:checked) img.day { display: block; }
+.codex section { padding: 20px 24px; }
+.codex h2 { font-size: 15px; margin: 0; }
+.codex a { color: var(--keyword); }
+.codex .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.codex .roles { gap: 10px 22px; margin: 16px 0 0; font-size: 14px; }
+.roles span::before { content: ''; display: inline-block; vertical-align: -1px; width: .8em; height: .8em; margin-right: .6em; border-radius: 50%; background: currentColor; }
 h1 { margin: 0; color: var(--fg); font-size: 16px; }
 a { color: var(--secondary); text-underline-offset: 4px; font-size: 13px; }
 section { padding: 16px 0; overflow: auto; }
@@ -93,6 +102,7 @@ small { color: var(--muted); font-size: inherit; }
   <label><input type="radio" name="view" id="quickfix">Quickfix</label>
   <label><input type="radio" name="view" id="commit">Commit</label>
   <label><input type="radio" name="view" id="terminal">Terminal</label>
+  <label><input type="radio" name="view" id="codex">Codex</label>
 </div>
 <div class="rust">
 <section aria-label="Rust syntax mockup with relative line numbers">
@@ -153,6 +163,35 @@ small { color: var(--muted); font-size: inherit; }
     <img class="day" src="screenshots/day-terminal.png" alt="Day ANSI swatches and the tmux status line">
   </div>
   <figcaption>Ghostty and tmux · Both ANSI rows use the same color order as Neovim’s terminal.</figcaption>
+</figure>
+<figure class="codex">
+  <section aria-label="Codex app palette">
+    <div class="row">
+      <h2>Codex app</h2>
+      <small class="night">Night · Catppuccin syntax</small>
+      <small class="day">Day · Xcode syntax</small>
+      <a class="right night" href="../codex/elegy-night.txt">Open dark theme import</a>
+      <a class="right day" href="../codex/elegy-day.txt">Open light theme import</a>
+    </div>
+    <div class="row roles">
+      <span style="color:var(--fg)">Text</span>
+      <span class="k">Accent</span>
+      <span class="f">Skill</span>
+      <span style="color:var(--git_add)">Added</span>
+      <span style="color:var(--git_delete)">Removed</span>
+    </div>
+  </section>
+  <section class="row" aria-label="Codex CLI theme">
+    <h2>Codex CLI</h2>
+    <small>Rust diff · /theme</small>
+    <a class="right night" href="../codex/elegy-night.tmTheme" download>elegy-night.tmTheme</a>
+    <a class="right day" href="../codex/elegy-day.tmTheme" download>elegy-day.tmTheme</a>
+  </section>
+  <div>
+    <img class="night" src="screenshots/codex.png" alt="Codex CLI Night highlighting a Rust diff with mint format placeholders">
+    <img class="day" src="screenshots/day-codex.png" alt="Codex CLI Day highlighting a Rust diff with teal format placeholders">
+  </div>
+  <figcaption>Codex CLI · The theme picker shows the code on red and green diff backgrounds. The terminal supplies the background for unchanged lines.</figcaption>
 </figure>
 <div class="swatches" aria-label="Syntax colors">
   <span class="k">Keyword</span><span class="f">Function</span><span class="t">Type</span><span class="s">String</span>
