@@ -141,6 +141,11 @@ show the picker’s sample diff in Codex CLI 0.178.0 with Elegy terminal colors.
 | --- | --- |
 | ![Rust with rust-analyzer in Day](docs/screenshots/day-rust.png) | ![Rust with rust-analyzer in Night](docs/screenshots/rust.png) |
 
+Rust trait methods lean slightly toward violet. Async function and method
+names use italics, and variables marked `readonly` get a soft pink tint.
+These cues depend on the semantic tokens your language server sends.
+Use `:Inspect` on a symbol to see its modifiers.
+
 One colorscheme, two backgrounds. Use `:set background=light` for Day or
 `:set background=dark` for Night. Neovim reloads Elegy when the option changes.
 Neovim 0.13 can also follow a terminal that reports its appearance. For that
@@ -201,6 +206,7 @@ require("elegy").setup({
     italics = {
         comments = true,
         keywords = false,
+        async = true, -- async function and method names
     },
 
     -- Give windows that aren't the current one a darker background.

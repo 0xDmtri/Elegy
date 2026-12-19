@@ -181,10 +181,13 @@ setup("todo-comments", function()
     })
 end)
 
-setup("fidget", function()
-    -- Keep one spinner frame on screen long enough to capture live progress.
-    require("fidget").setup({ notification = { poll_rate = 1 } })
-end)
+-- Keep live indexing notifications out of the Rust screenshots. The UI
+-- scene supplies its own progress messages.
+if not opts.lsp then
+    setup("fidget", function()
+        require("fidget").setup({ notification = { poll_rate = 1 } })
+    end)
+end
 
 setup("harpoon", function()
     vim.fn.mkdir(vim.fn.stdpath("data"), "p") -- where it keeps its list

@@ -27,6 +27,21 @@ return {
             n:lua("vim.lsp.inlay_hint.enable(true, { bufnr = 0 })")
             n:cmd("normal! 44Gzt")
             n:cmd("normal! 49G16|")
+            -- rust-analyzer can return syntax-only tokens while indexing.
+            n:wait(
+                "Rust trait and async highlights",
+                [[
+                local function marked(pattern, modifier)
+                    local row, col = unpack(vim.fn.searchpos(pattern, "nw"))
+                    if row == 0 then return false end
+                    for _, token in ipairs(vim.lsp.semantic_tokens.get_at_pos(0, row - 1, col - 1) or {}) do
+                        if token.modifiers[modifier] then return true end
+                    end
+                    return false
+                end
+                return marked("clone()", "trait") and marked("warm_up", "async")
+            ]]
+            )
             n:sleep(800)
             n:see("impl<'a> Drive for Car<'a> {")
             n:shot("rust-context")

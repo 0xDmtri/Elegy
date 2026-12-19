@@ -571,6 +571,37 @@ check("LSP semantic token types are all defined, rust-analyzer's included", func
     end
 end)
 
+check("async names, trait calls and readonly variables keep distinct semantic styles", function()
+    for _, kind in ipairs({ "function", "method" }) do
+        local prefix = "@lsp.typemod." .. kind
+        local async = resolve(hl, prefix .. ".async")
+        local trait = resolve(hl, prefix .. ".trait.rust")
+        if not vim.deep_equal(async, { italic = true }) then
+            problem("async %s should only add italics", kind)
+        end
+        if not trait.fg or trait.fg == palette.func or vim.tbl_count(trait) ~= 1 then
+            problem("trait %s should only tint the function colour", kind)
+        end
+    end
+    local readonly = resolve(hl, "@lsp.typemod.variable.readonly")
+    if
+        not readonly.fg
+        or readonly.fg == palette.fg
+        or readonly.fg == palette.constant
+        or vim.tbl_count(readonly) ~= 1
+    then
+        problem("readonly variables should only tint the variable colour")
+    end
+end)
+
+check("Rust moves and unsafe operations keep their ordinary syntax", function()
+    for name in pairs(hl) do
+        if name:match("^@lsp%.") and (name:match("%.consuming%.rust$") or name:match("%.unsafe%.rust$")) then
+            problem("%s adds a style to an otherwise ordinary token", name)
+        end
+    end
+end)
+
 check("Rust lifetimes and labels share their own colour across highlighters", function()
     for _, name in ipairs({
         "rustLifetime",
@@ -1115,6 +1146,10 @@ check("italics = false removes every italic", function()
 end)
 
 check("italics picks categories", function()
+    local upright = load({ italics = { async = false } })
+    if resolve(upright, "@lsp.typemod.method.async").italic or not upright.Comment.italic then
+        problem("async = false should leave comments italic and async names upright")
+    end
     local picked = load({ italics = { comments = false, keywords = true } })
     if picked.Comment.italic then
         problem("comments = false left comments italic")

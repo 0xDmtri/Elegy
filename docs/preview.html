@@ -42,7 +42,7 @@ input { margin: 0; accent-color: var(--keyword); }
 figure { display: none; margin: 0; }
 main:has(#editing:checked) .editing, main:has(#diff:checked) .diff, main:has(#quickfix:checked) .quickfix,
 main:has(#commit:checked) .commit, main:has(#terminal:checked) .terminal,
-main:has(#codex:checked) .codex { display: block; }
+main:has(#codex:checked) .codex, main:has(#lsp:checked) .lsp { display: block; }
 main:has(#rust:not(:checked)) .rust { display: none; }
 figure div { overflow-x: auto; }
 figure img { width: 100%; min-width: 690px; display: block; }
@@ -97,6 +97,7 @@ small { color: var(--muted); font-size: inherit; }
 </header>
 <div class="views" role="radiogroup" aria-label="Preview">
   <label><input type="radio" name="view" id="rust" checked>Rust</label>
+  <label><input type="radio" name="view" id="lsp">Rust LSP</label>
   <label><input type="radio" name="view" id="editing">Editing</label>
   <label><input type="radio" name="view" id="diff">Diff</label>
   <label><input type="radio" name="view" id="quickfix">Quickfix</label>
@@ -129,6 +130,13 @@ small { color: var(--muted); font-size: inherit; }
 </section>
 <div class="status"><strong>NORMAL</strong><span>master</span><span>src/main.rs</span><span class="right">rust</span><span>7:9</span></div>
 </div>
+<figure class="lsp">
+  <div>
+    <img class="night" src="screenshots/rust.png" alt="Night Rust highlighting with an italic async function and tinted trait calls">
+    <img class="day" src="screenshots/day-rust.png" alt="Day Rust highlighting with an italic async function and tinted trait calls">
+  </div>
+  <figcaption>rust-analyzer · The async function <code>warm_up</code> is italic. Trait calls like <code>clone</code> and <code>shift</code> lean slightly toward violet.</figcaption>
+</figure>
 <figure class="editing">
   <div>
     <img class="night" src="screenshots/editing.png" alt="Night Rust snippet with shift selected, two pending fields and highlighted uses of gear">

@@ -97,6 +97,13 @@ return function(c, o)
         ["@lsp.typemod.variable.constant"] = "@constant",
         ["@lsp.typemod.variable.static"] = "@constant",
         ["@lsp.typemod.variable.defaultLibrary"] = "@module.builtin", -- vim, string, console
+        ["@lsp.typemod.variable.readonly"] = { fg = blend(c.constant, c.fg, 0.5) },
+        ["@lsp.typemod.function.async"] = { italic = o.italics.async },
+        ["@lsp.typemod.method.async"] = "@lsp.typemod.function.async",
         ["@lsp.typemod.operator.controlFlow"] = "@keyword", -- Rust's `?`
+
+        -- Async trait methods keep both the tint and the italics.
+        ["@lsp.typemod.method.trait.rust"] = { fg = blend(c.type, c.func, 0.28) },
+        ["@lsp.typemod.function.trait.rust"] = "@lsp.typemod.method.trait.rust",
     }
 end

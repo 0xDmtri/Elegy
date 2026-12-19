@@ -3,6 +3,7 @@ local M = {}
 ---@class elegy.Italics
 ---@field comments? boolean
 ---@field keywords? boolean
+---@field async? boolean
 
 ---@alias elegy.Variant "night"|"day"
 
@@ -30,6 +31,7 @@ M.defaults = {
     italics = {
         comments = true,
         keywords = false,
+        async = true,
     },
     dim_inactive = false,
     terminal_colors = true,
