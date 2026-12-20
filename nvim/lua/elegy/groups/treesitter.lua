@@ -11,12 +11,13 @@ return function(c, o)
         -- Identifiers
         ["@variable"] = { fg = c.fg },
         ["@variable.builtin"] = { fg = c.keyword, italic = it.keywords }, -- self, this
-        ["@variable.parameter"] = { fg = c.param },
-        ["@variable.parameter.builtin"] = { fg = c.param },
+        ["@variable.parameter"] = { fg = c.param, italic = it.parameters },
+        ["@variable.parameter.builtin"] = "@variable.parameter",
         ["@variable.member"] = { fg = c.field },
         ["@property"] = { fg = c.field },
         ["@constant"] = "Constant",
         ["@constant.builtin"] = "Constant",
+        ["@constant.enum"] = { fg = c.constant, bold = true },
         ["@constant.macro"] = "Macro",
         ["@module"] = { fg = c.namespace },
         ["@module.builtin"] = { fg = c.namespace },
@@ -39,7 +40,7 @@ return function(c, o)
 
         -- Types
         ["@type"] = "Type",
-        ["@type.builtin"] = "Type",
+        ["@type.builtin"] = { fg = c.type, bold = true },
         ["@type.definition"] = "Type",
         ["@attribute"] = { fg = c.macro },
         ["@attribute.builtin"] = { fg = c.macro },
@@ -122,7 +123,9 @@ return function(c, o)
 
         -- Language specifics
         ["@constructor.lua"] = "Delimiter", -- the braces of a table
+        ["@constant.builtin.rust"] = "@constant.enum", -- Some, None, Ok, Err
         ["@lifetime.rust"] = "@label",
+        ["@variable.parameter.typed.rust"] = { nocombine = true },
         ["@punctuation.special.rust"] = { fg = c.macro }, -- `#` of an attribute, `$` in macro_rules
         ["@markup.heading.1.delimiter.vimdoc"] = { fg = c.border },
         ["@markup.heading.2.delimiter.vimdoc"] = { fg = c.border },

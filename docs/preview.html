@@ -14,7 +14,7 @@
   --lifetime: #64c7a1;
   --git_add: #8bd77c; --git_delete: #f66475;
   --error: #ff6472; --warn: #f4d568; --info: #71aeff; --hint: #9ec1ad;
-  --punct: #9995ad; --operator: #bab6d1; --param: #cfccdc; --escape: #8ee8cb;
+  --punct: #9995ad; --operator: #bab6d1; --param: #d1b7e4; --escape: #8ee8cb;
 }
 :root:has(#day:checked) {
   color-scheme: light;
@@ -25,7 +25,7 @@
   --lifetime: #004935;
   --git_add: #146735; --git_delete: #b3283c;
   --error: #bb1831; --warn: #7d5700; --info: #165ca0; --hint: #42645d;
-  --punct: #68637c; --operator: #514b68; --param: #49445d; --escape: #00685b;
+  --punct: #68637c; --operator: #514b68; --param: #704e93; --escape: #00685b;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--dim); color: var(--fg); font: 15px/1.5 'Hack Nerd Font Mono', Menlo, Consolas, monospace; }
@@ -69,7 +69,8 @@ i { font-style: normal; }
 .s { color: var(--string); } .n { color: var(--number); } .c { color: var(--constant); }
 .lt { color: var(--lifetime); }
 .m { color: var(--macro); } .comment { color: var(--comment); font-style: italic; }
-.p { color: var(--punct); } .op { color: var(--operator); } .arg { color: var(--param); } .esc { color: var(--escape); }
+.arg { color: var(--param); font-style: italic; }
+.p { color: var(--punct); } .op { color: var(--operator); } .esc { color: var(--escape); }
 .status, footer { display: flex; align-items: center; gap: 2ch; flex-wrap: wrap; }
 .status { background: var(--surface); color: var(--secondary); padding-right: 2ch; font-size: 14px; }
 .status strong { background: var(--keyword); color: var(--base); padding: 5px 2ch; }
@@ -107,21 +108,21 @@ small { color: var(--muted); font-size: inherit; }
 </div>
 <div class="rust">
 <section aria-label="Rust syntax mockup with relative line numbers">
-<pre><span class="line" data-n="6"><i class="k">const</i> <i class="c">LIMIT</i><i class="p">:</i> <i class="t">u32</i> <i class="op">=</i> <i class="n">7_500</i><i class="p">;</i></span>
+<pre><span class="line" data-n="6"><i class="k">const</i> <i class="c">LIMIT</i><i class="p">:</i> <b class="t">u32</b> <i class="op">=</i> <i class="n">7_500</i><i class="p">;</i></span>
 <span class="line" data-n="5"></span>
 <span class="line" data-n="4"><i class="comment">// Shift early enough to stay below the redline.</i></span>
-<span class="line" data-n="3"><i class="k">fn</i> <i class="f">shift_point</i><i class="p">(</i><i class="arg">rpm</i><i class="p">:</i> <i class="t">u32</i><i class="p">,</i> <i class="arg">gear</i><i class="p">:</i> <i class="t">u8</i><i class="p">)</i> <i class="op">-&gt;</i> <i class="t">Option</i><i class="p">&lt;</i><i class="t">u8</i><i class="p">&gt; {</i></span>
+<span class="line" data-n="3"><i class="k">fn</i> <i class="f">shift_point</i><i class="p">(</i><i class="arg">rpm</i><i class="p">:</i> <b class="t">u32</b><i class="p">,</i> <i class="arg">gear</i><i class="p">:</i> <b class="t">u8</b><i class="p">)</i> <i class="op">-&gt;</i> <i class="t">Option</i><i class="p">&lt;</i><b class="t">u8</b><i class="p">&gt; {</i></span>
 <span class="line" data-n="2">    <i class="k">let</i> target <i class="op">=</i> <i class="c">LIMIT</i> <i class="op">-</i> <i class="n">300</i><i class="p">;</i></span>
 <span class="line" data-n="1">    <i class="k">if</i> <i class="arg">rpm</i> <i class="op">&gt;=</i> target <i class="op">&amp;&amp;</i> <i class="arg">gear</i> <i class="op">&lt;</i> <i class="n">6</i> <i class="p">{</i></span>
-<span class="line active" data-n="7">        <i class="c">Some</i><i class="p">(</i><i class="arg">gear</i> <i class="op">+</i> <i class="n">1</i><i class="p">)</i></span>
+<span class="line active" data-n="7">        <b class="c">Some</b><i class="p">(</i><i class="arg">gear</i> <i class="op">+</i> <i class="n">1</i><i class="p">)</i></span>
 <span class="line" data-n="1">    <i class="p">}</i> <i class="k">else</i> <i class="p">{</i></span>
-<span class="line" data-n="2">        <i class="c">None</i></span>
+<span class="line" data-n="2">        <b class="c">None</b></span>
 <span class="line" data-n="3">    <i class="p">}</i></span>
 <span class="line" data-n="4"><i class="p">}</i></span>
 <span class="line" data-n="5"></span>
-<span class="line" data-n="6"><i class="k">fn</i> <i class="f">drive</i><i class="p">&lt;</i><i class="lt">'a</i><i class="p">&gt;(</i><i class="arg">readings</i><i class="p">:</i> <i class="op">&amp;</i><i class="lt">'a</i> <i class="p">[</i><i class="t">u32</i><i class="p">]) {</i></span>
+<span class="line" data-n="6"><i class="k">fn</i> <i class="f">drive</i><i class="p">&lt;</i><i class="lt">'a</i><i class="p">&gt;(</i><i class="arg">readings</i><i class="p">:</i> <i class="op">&amp;</i><i class="lt">'a</i> <i class="p">[</i><b class="t">u32</b><i class="p">]) {</i></span>
 <span class="line" data-n="7">    <i class="lt">'outer</i><i class="p">:</i> <i class="k">for</i> <i class="op">&amp;</i>rpm <i class="k">in</i> <i class="arg">readings</i> <i class="p">{</i></span>
-<span class="line" data-n="8">        <i class="k">let</i> <i class="c">Some</i><i class="p">(</i>next<i class="p">)</i> <i class="op">=</i> <i class="f">shift_point</i><i class="p">(</i>rpm<i class="p">,</i> <i class="n">3</i><i class="p">)</i> <i class="k">else</i> <i class="p">{</i></span>
+<span class="line" data-n="8">        <i class="k">let</i> <b class="c">Some</b><i class="p">(</i>next<i class="p">)</i> <i class="op">=</i> <i class="f">shift_point</i><i class="p">(</i>rpm<i class="p">,</i> <i class="n">3</i><i class="p">)</i> <i class="k">else</i> <i class="p">{</i></span>
 <span class="line" data-n="9">            <i class="k">continue</i> <i class="lt">'outer</i><i class="p">;</i></span>
 <span class="line" data-n="10">        <i class="p">};</i></span>
 <span class="line" data-n="11">        <i class="m">println!</i><i class="p">(</i><i class="s">"Shift to gear </i><i class="esc">{next}</i><i class="s">"</i><i class="p">);</i></span>

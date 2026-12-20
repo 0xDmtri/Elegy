@@ -136,9 +136,12 @@ show the picker’s sample diff in Codex CLI 0.178.0 with Elegy terminal colors.
 | --- | --- |
 | ![Rust with rust-analyzer in Day](docs/screenshots/day-rust.png) | ![Rust with rust-analyzer in Night](docs/screenshots/rust.png) |
 
-Rust trait methods lean slightly toward violet. Async function and method
-names use italics, and variables marked `readonly` get a soft pink tint.
-These cues depend on the semantic tokens your language server sends.
+Parameters use italic lavender. Primitive types such as `u64` and enum variants
+such as `Ok` and `Err` use bold. With rust-analyzer, the parameter style follows
+each name into the function body.
+
+Semantic tokens also give Rust trait methods a violet tint, italicize async
+function and method names, and give `readonly` variables a soft pink tint.
 Use `:Inspect` on a symbol to see its modifiers.
 
 One colorscheme, two backgrounds. Use `:set background=light` for Day or
@@ -200,6 +203,7 @@ require("elegy").setup({
     -- false removes italics everywhere; a table picks them per category.
     italics = {
         comments = true,
+        parameters = true,
         keywords = false,
         async = true, -- async function and method names
     },

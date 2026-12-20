@@ -33,7 +33,7 @@ return function(c, o)
         ["@lsp.type.parameter"] = "@variable.parameter",
         ["@lsp.type.variable"] = {}, -- treesitter tells variables apart better
         ["@lsp.type.property"] = "@property",
-        ["@lsp.type.enumMember"] = "@constant",
+        ["@lsp.type.enumMember"] = "@constant.enum",
         ["@lsp.type.event"] = "@type",
         ["@lsp.type.function"] = "@function",
         ["@lsp.type.method"] = "@function.method",
@@ -54,7 +54,7 @@ return function(c, o)
         ["@lsp.type.typeAlias"] = "@type",
         ["@lsp.type.union"] = "@type",
         ["@lsp.type.selfKeyword"] = "@variable.builtin",
-        ["@lsp.type.selfTypeKeyword"] = "@type.builtin",
+        ["@lsp.type.selfTypeKeyword"] = "@type",
         ["@lsp.type.lifetime"] = "@label",
         ["@lsp.type.label"] = "@label",
         ["@lsp.type.const"] = "@constant",

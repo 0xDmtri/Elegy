@@ -33,7 +33,7 @@ Day uses [the same car](references.md) as [Night](palette.md). The canvas is the
 | `constant` | `#84365e` | Constants, booleans and variants | Hood pink in D rear lamp shade |
 | `macro` | `#ac2857` | Macros and decorators | Red decal mixed with B tentacle |
 | `lifetime` | `#004935` | Lifetimes and labels | Night’s deep mint darkened for the pearl background |
-| `param` | `#49445d` | Parameters | Side glass with violet stripe |
+| `param` | `#704e93` | Parameters | 40% side glass, 30% lower valance, 30% mirror stripe |
 | `field` | `#403748` | Fields | Wheel with a trace of hood pink |
 | `namespace` | `#545570` | Modules | Seat with splitter shadow |
 | `escape` | `#00685b` | Escapes and formatting | Fender cyan with F green |

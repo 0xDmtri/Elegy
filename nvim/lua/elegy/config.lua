@@ -2,6 +2,7 @@ local M = {}
 
 ---@class elegy.Italics
 ---@field comments? boolean
+---@field parameters? boolean
 ---@field keywords? boolean
 ---@field async? boolean
 
@@ -30,6 +31,7 @@ M.defaults = {
     transparent = "auto",
     italics = {
         comments = true,
+        parameters = true,
         keywords = false,
         async = true,
     },

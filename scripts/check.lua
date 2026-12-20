@@ -566,6 +566,28 @@ check("LSP semantic token types are all defined, rust-analyzer's included", func
     end
 end)
 
+check("parameters, primitives and enum variants match across highlighters", function()
+    local function expect(groups, style)
+        for _, name in ipairs(groups) do
+            if not vim.deep_equal(resolve(hl, name), style) then
+                problem("%s should use %s", name, vim.inspect(style))
+            end
+        end
+    end
+    expect({ "@variable.parameter", "@variable.parameter.builtin", "@lsp.type.parameter" }, {
+        fg = palette.param,
+        italic = true,
+    })
+    expect({ "@type.builtin", "@lsp.type.builtinType" }, { fg = palette.type, bold = true })
+    expect({ "@constant.enum", "@constant.builtin.rust", "@lsp.type.enumMember" }, {
+        fg = palette.constant,
+        bold = true,
+    })
+    expect({ "@variable" }, { fg = palette.fg })
+    expect({ "@type", "@lsp.type.enum", "@lsp.type.selfTypeKeyword" }, { fg = palette.type })
+    expect({ "@constant", "@constant.builtin", "@boolean" }, { fg = palette.constant })
+end)
+
 check("async names, trait calls and readonly variables keep distinct semantic styles", function()
     for _, kind in ipairs({ "function", "method" }) do
         local prefix = "@lsp.typemod." .. kind
@@ -1141,6 +1163,16 @@ check("italics = false removes every italic", function()
 end)
 
 check("italics picks categories", function()
+    local plain = load({ italics = { parameters = false } })
+    for _, name in ipairs({ "@variable.parameter", "@variable.parameter.builtin", "@lsp.type.parameter" }) do
+        local param = resolve(plain, name)
+        if param.italic or param.fg ~= palette.param then
+            problem("parameters = false should keep %s upright in the parameter colour", name)
+        end
+    end
+    if not plain.Comment.italic or not resolve(plain, "@lsp.typemod.function.async").italic then
+        problem("parameters = false should leave comment and async italics alone")
+    end
     local upright = load({ italics = { async = false } })
     if resolve(upright, "@lsp.typemod.method.async").italic or not upright.Comment.italic then
         problem("async = false should leave comments italic and async names upright")

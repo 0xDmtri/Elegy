@@ -185,7 +185,7 @@
     <dict>
       <key>scope</key><string>variable.parameter</string>
       <key>settings</key><dict>
-        <key>foreground</key><string>#cfccdc</string>
+        <key>foreground</key><string>#d1b7e4</string>
       </dict>
     </dict>
     <dict>

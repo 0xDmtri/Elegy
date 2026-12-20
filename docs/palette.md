@@ -33,14 +33,16 @@ Use the [GTA Base car](references.md) as the color reference. Keep the exact pea
 | `constant` | `#f6bbdc` | Constants, booleans, enum variants including `Some` and `None` | Hood pink in pearl light |
 | `macro` | `#ff91b8` | Macros, attributes, decorators | Red decal mixed with door pink |
 | `lifetime` | `#64c7a1` | Lifetimes and labels | Deep mint inspired by the cyan fender and green bumper, darker than escapes |
-| `param` | `#cfccdc` | Parameters | Wing silver and pearl |
+| `param` | `#d1b7e4` | Parameters | 40% pearl roof, 30% wing, 30% mirror stripe |
 | `field` | `#dcd5e3` | Fields and properties | Pearl with a trace of door violet |
 | `namespace` | `#b4b5c9` | Modules and qualifiers | Silver wing shaded by side glass |
 | `escape` | `#8ee8cb` | Escapes and format specifiers | Fender cyan mixed with lime |
 | `operator` | `#bab6d1` | Operators, arrows and references | Wing reflecting mirror stripe |
 | `punct` | `#9995ad` | Delimiters, brackets and separators | Seat gray in silver light |
 
-Prefer upright keywords. Keep the italic option for comments. Avoid recoloring every mutable binding. Semantic tokens should refine the syntax, not wash out calls, enum variants or macros. For a small mode badge, cursor or current search match use `bg_base` ink on `keyword`, `fg` or `warn` respectively; no luminous full-width bars.
+Neovim uses italics for comments and parameters by default. Keywords stay upright. Primitive types and enum variants use bold. Semantic tokens should preserve the colors of calls, variants and macros. Avoid recoloring every mutable binding.
+
+For a small mode badge, cursor or current search match use `bg_base` ink on `keyword`, `fg` or `warn` respectively. Keep bright accents off full-width bars.
 
 ## Signals and diffs
 

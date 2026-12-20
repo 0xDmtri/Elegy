@@ -18,6 +18,8 @@ These are integer means of 3×3 sRGB pixels in that JPEG, centered on zero-based
 | Illustration | `#d8a2a5` (221,222) | Red decal | `#d2343c` (219,256) |
 | Mirror stripe | `#c16ef8` (292,209) | Lower valance | `#583881` (409,313) |
 
+To reproduce the parameter colors in [Night](palette.md#code) and [Day](day.md#code), use the percentages in each palette to average the sRGB channels above. Round each channel to the nearest integer after mixing.
+
 ## Supporting views
 
 The garage and road frames distinguish the lights when powered from the tint of the lenses in the primary shot. [GrandTheft.gg](https://grandtheft.gg/vehicles/annis-yagos-elegy/) also describes the white and pink wrap. The following samples use the same method at larger patch sizes. Coordinates are `(x,y)` from top left at the listed viewing width. Scale both coordinates by original width / viewing width and round down. Average each sRGB channel in the indicated square of original pixels centered there, rounding down. Compression, grading and in-game lighting all affect these readings.
