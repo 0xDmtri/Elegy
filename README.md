@@ -1,6 +1,7 @@
 # Elegy
 
-Two palettes for **[Ghostty](#ghostty), [tmux](#tmux), [Codex](#codex) and [Neovim](#neovim)**,
+Two palettes for **[Ghostty](#ghostty), [tmux](#tmux), [Codex](#codex),
+[Obsidian](#obsidian) and [Neovim](#neovim)**,
 inspired by [Yago’s ’90 Elegy](docs/references.md) in GTA VI. Night puts
 pearl lettering on graphite. Day uses the pearl roof as paper and the front
 wheel as ink. The door magenta, lamp cyan and bumper green keep their roles.
@@ -11,7 +12,7 @@ wheel as ink. The door magenta, lamp cyan and bumper green keep their roles.
 
 Each theme works independently. [lazy.nvim](#install) can install Elegy
 directly from GitHub. The Codex app imports a single line from either theme.
-For Ghostty, tmux, the Codex CLI or the [offline preview](docs/preview.html),
+For Ghostty, tmux, the Codex CLI, Obsidian or the [offline preview](docs/preview.html),
 clone the repository and run the shell commands from its root.
 
 ```sh
@@ -129,6 +130,27 @@ run `/theme`, type `elegy` and select `elegy-day` or `elegy-night` to match
 your terminal background. The CLI themes cover Markdown, code blocks and
 file diffs, including deep mint for Rust lifetimes and labels. The previews
 show the picker’s sample diff in Codex CLI 0.178.0 with Elegy terminal colors.
+
+## Obsidian
+
+| Day | Night |
+| --- | --- |
+| ![Shift points note in Day](docs/screenshots/day-obsidian.png) | ![Shift points note in Night](docs/screenshots/obsidian.png) |
+
+*Reading view mockups of [Shift points](samples/Shift%20points.md), rendered
+with Obsidian 1.15.1’s stylesheet and Elegy.*
+
+One theme covers both appearances in Obsidian 1.13 or newer. Note links
+use lamp cyan, tags use deep mint, and headings follow the same colors as
+Markdown in Neovim. The theme keeps your fonts and accent color setting.
+
+1. Create `.obsidian/themes/Elegy/` inside your vault. If you changed the
+   vault’s configuration folder, use that folder in place of `.obsidian`.
+2. Copy [manifest.json](obsidian/manifest.json) and [theme.css](obsidian/theme.css)
+   directly into that folder.
+3. Restart Obsidian and select **Elegy** under **Settings → Appearance → Themes**.
+   Set **Base color scheme** to **Light** for Day, **Dark** for Night or
+   **Adapt to system** to follow your device.
 
 ## Neovim
 
@@ -287,6 +309,7 @@ make test         # palette parity, Neovim checks and lazy.nvim smoke tests
 make test-ports   # native checks with Ghostty and tmux installed
 make ghostty      # regenerate both Ghostty themes after a palette change
 make codex        # regenerate both Codex app imports and CLI themes
+make obsidian     # regenerate the Obsidian stylesheet for both appearances
 make check        # static palette checks and Neovim tests without plugins
 make smoke        # lazy.nvim with lualine and transparent.nvim
 make shots        # render Night in shots/
@@ -319,4 +342,4 @@ the complete set before updating the README and preview images.
 [Day](nvim/lua/elegy/day.lua) and [Night](nvim/lua/elegy/palette.lua) define
 the shared colors. `make check` compares them with the palette guides and
 offline preview, validates the standalone tmux colors and checks the generated
-Ghostty and Codex themes against the shared palettes.
+Ghostty, Codex and Obsidian themes against the shared palettes.

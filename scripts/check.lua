@@ -276,6 +276,48 @@ check("the offline preview uses the same colours as the theme", function()
     end
 end)
 
+check("Obsidian text stays readable on notes, sidebars, selections and code blocks", function()
+    local css = assert(read(vim.fs.joinpath(root, "obsidian/theme.css")))
+    local block = assert(css:match("%.theme%-" .. background .. "%s*{([^}]+)}"))
+    local colors = {}
+    for name, hex in block:gmatch("%-%-([%w%-]+):%s*(#%x+)") do
+        colors[name] = hex
+    end
+    local function readable(bg, inks)
+        for _, ink in ipairs(inks) do
+            local ratio = contrast(assert(colors[ink], ink), assert(colors[bg], bg))
+            if ratio < 4.5 then
+                problem("--%s on --%s is %.2f:1", ink, bg, ratio)
+            end
+        end
+    end
+    readable("color-base-00", {
+        "color-base-100",
+        "color-cyan",
+        "color-blue",
+        "color-pink",
+        "color-purple",
+        "color-green",
+        "color-orange",
+        "elegy-constant",
+        "elegy-mint",
+    })
+    readable("background-secondary", { "color-base-70", "color-base-60" })
+    readable("elegy-selection", { "color-base-100" })
+    readable("color-base-10", {
+        "code-comment",
+        "code-punctuation",
+        "code-operator",
+        "code-property",
+        "elegy-parameter",
+        "color-green",
+        "color-pink",
+        "color-cyan",
+        "color-orange",
+        "color-purple",
+    })
+end)
+
 check("Day and Night have the same roles, and no colour in common where it matters", function()
     local mine, theirs = dofile(palette_file), dofile(other.palette_file)
     for role in pairs(mine) do

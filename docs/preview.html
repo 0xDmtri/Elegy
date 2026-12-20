@@ -42,10 +42,12 @@ input { margin: 0; accent-color: var(--keyword); }
 figure { display: none; margin: 0; }
 main:has(#editing:checked) .editing, main:has(#diff:checked) .diff, main:has(#quickfix:checked) .quickfix,
 main:has(#commit:checked) .commit, main:has(#terminal:checked) .terminal,
-main:has(#codex:checked) .codex, main:has(#lsp:checked) .lsp { display: block; }
+main:has(#codex:checked) .codex, main:has(#lsp:checked) .lsp,
+main:has(#obsidian:checked) .obsidian { display: block; }
 main:has(#rust:not(:checked)) .rust { display: none; }
 figure div { overflow-x: auto; }
 figure img { width: 100%; min-width: 690px; display: block; }
+.obsidian img { min-width: 0; max-width: 552px; margin-inline: auto; }
 figcaption { color: var(--secondary); font-size: 13px; padding: 12px 24px; background: var(--surface); }
 .day, :root:has(#day:checked) .night { display: none; }
 :root:has(#day:checked) .day { display: revert; }
@@ -105,6 +107,7 @@ small { color: var(--muted); font-size: inherit; }
   <label><input type="radio" name="view" id="commit">Commit</label>
   <label><input type="radio" name="view" id="terminal">Terminal</label>
   <label><input type="radio" name="view" id="codex">Codex</label>
+  <label><input type="radio" name="view" id="obsidian">Obsidian</label>
 </div>
 <div class="rust">
 <section aria-label="Rust syntax mockup with relative line numbers">
@@ -131,6 +134,13 @@ small { color: var(--muted); font-size: inherit; }
 </section>
 <div class="status"><strong>NORMAL</strong><span>master</span><span>src/main.rs</span><span class="right">rust</span><span>7:9</span></div>
 </div>
+<figure class="obsidian">
+  <div>
+    <img class="night" src="screenshots/obsidian.png" alt="Obsidian Night with mint tags, a Rust block, a tip and two tasks">
+    <img class="day" src="screenshots/day-obsidian.png" alt="Obsidian Day with mint tags, a Rust block, a tip and two tasks">
+  </div>
+  <figcaption>Obsidian · Reading view mockup of <a href="../samples/Shift%20points.md">Shift points</a> using Obsidian 1.15.1’s stylesheet.</figcaption>
+</figure>
 <figure class="lsp">
   <div>
     <img class="night" src="screenshots/rust.png" alt="Night Rust highlighting with an italic async function and tinted trait calls">
