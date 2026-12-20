@@ -3,37 +3,10 @@
 
 local root = assert(vim.env.ELEGY_ROOT, "ELEGY_ROOT isn't set")
 local plugins = assert(vim.env.ELEGY_PLUGINS, "ELEGY_PLUGINS isn't set")
-local site = vim.env.ELEGY_SITE or vim.fs.joinpath(vim.env.HOME, ".local/share/nvim/site")
-local opts = vim.json.decode(vim.env.ELEGY_SHOT or "{}")
+local opts = vim.json.decode(vim.env.ELEGY_SHOT)
 
 vim.opt.rtp:prepend(vim.fs.joinpath(root, "nvim"))
-vim.opt.rtp:append(site) -- treesitter parsers and queries
-local missing = {}
-for _, name in ipairs({
-    "plenary.nvim",
-    "nvim-web-devicons",
-    "lualine.nvim",
-    "blink.cmp",
-    "friendly-snippets",
-    "gitsigns.nvim",
-    "snacks.nvim",
-    "which-key.nvim",
-    "neogit",
-    "diffview.nvim",
-    "markview.nvim",
-    "todo-comments.nvim",
-    "fidget.nvim",
-    "harpoon",
-    "nvim-treesitter-context",
-}) do
-    local dir = vim.fs.joinpath(plugins, name)
-    if vim.uv.fs_stat(dir) then
-        vim.opt.rtp:append(dir)
-    else
-        missing[#missing + 1] = name
-    end
-end
-vim.g.elegy_shot_missing = missing
+vim.opt.rtp:append(vim.env.ELEGY_SITE) -- treesitter parsers and queries
 
 -- Editor defaults shared by all screenshot scenes.
 vim.g.mapleader = " "
@@ -56,7 +29,7 @@ vim.o.shadafile = "NONE"
 vim.o.showmode = false
 vim.o.laststatus = 3
 vim.o.cursorline = opts.cursorline == true
-vim.diagnostic.config({ virtual_text = opts.virtual_text == true, severity_sort = true })
+vim.diagnostic.config({ virtual_text = false, severity_sort = true })
 
 require("elegy").setup(opts.elegy or {})
 -- Night or Day: the theme follows 'background'.
@@ -65,7 +38,42 @@ vim.cmd.colorscheme("elegy")
 -- A wrong runtime path would leave Neovim's own colours, and still draw.
 assert(vim.g.colors_name == "elegy", "the Elegy colorscheme didn't load")
 
+if opts.scene == "terminal" then
+    return
+end
+
+-- Only load plugins used by this scene. In particular, the UI scene owns
+-- progress notifications so live indexing never covers the Rust examples.
+local names = { "nvim-web-devicons", "lualine.nvim", "snacks.nvim", "nvim-treesitter-context" }
+if opts.git then
+    vim.list_extend(names, { "plenary.nvim", "gitsigns.nvim", "todo-comments.nvim" })
+end
+local extra = {
+    rust = { "blink.cmp", "friendly-snippets" },
+    ui = { "blink.cmp", "friendly-snippets", "which-key.nvim", "fidget.nvim", "harpoon" },
+    git = { "neogit", "diffview.nvim" },
+    markdown = { "markview.nvim" },
+}
+vim.list_extend(names, extra[opts.scene] or {})
+local enabled, missing = {}, {}
+for _, name in ipairs(names) do
+    local dir = vim.fs.joinpath(plugins, name)
+    if vim.uv.fs_stat(dir) then
+        vim.opt.rtp:append(dir)
+        enabled[name] = true
+    else
+        missing[#missing + 1] = name
+    end
+end
+if #missing > 0 then
+    vim.g.elegy_shot_missing = missing
+    return
+end
+
 local function setup(name, fn)
+    if not enabled[name] then
+        return
+    end
     local ok, err = pcall(fn)
     if not ok then
         vim.g.elegy_shot_errors = vim.list_extend(vim.g.elegy_shot_errors or {}, { name .. ": " .. tostring(err) })
@@ -81,7 +89,7 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
-setup("lualine", function()
+setup("lualine.nvim", function()
     require("lualine").setup({
         options = {
             theme = "auto",
@@ -93,7 +101,7 @@ setup("lualine", function()
     })
 end)
 
-setup("snacks", function()
+setup("snacks.nvim", function()
     require("snacks").setup({
         picker = { enabled = true },
         indent = { enabled = true },
@@ -122,7 +130,7 @@ setup("blink.cmp", function()
     })
 end)
 
-setup("gitsigns", function()
+setup("gitsigns.nvim", function()
     require("gitsigns").setup({
         signs = {
             add = { text = "+" },
@@ -134,7 +142,7 @@ setup("gitsigns", function()
     })
 end)
 
-setup("which-key", function()
+setup("which-key.nvim", function()
     require("which-key").setup({})
     require("which-key").add({
         { "<leader>g", group = "+Git" },
@@ -158,11 +166,11 @@ setup("neogit", function()
     })
 end)
 
-setup("diffview", function()
+setup("diffview.nvim", function()
     require("diffview").setup({ enhanced_diff_hl = true })
 end)
 
-setup("markview", function()
+setup("markview.nvim", function()
     require("markview").setup({
         experimental = { prefer_nvim = true },
         preview = {
@@ -174,27 +182,23 @@ setup("markview", function()
     })
 end)
 
-setup("todo-comments", function()
+setup("todo-comments.nvim", function()
     require("todo-comments").setup({
         signs = true,
         highlight = { comments_only = true, keyword = "wide", after = "fg" },
     })
 end)
 
--- Keep live indexing notifications out of the Rust screenshots. The UI
--- scene supplies its own progress messages.
-if not opts.lsp then
-    setup("fidget", function()
-        require("fidget").setup({ notification = { poll_rate = 1 } })
-    end)
-end
+setup("fidget.nvim", function()
+    require("fidget").setup({ notification = { poll_rate = 1 } })
+end)
 
 setup("harpoon", function()
     vim.fn.mkdir(vim.fn.stdpath("data"), "p") -- where it keeps its list
     require("harpoon"):setup({})
 end)
 
-setup("treesitter-context", function()
+setup("nvim-treesitter-context", function()
     require("treesitter-context").setup({ max_lines = 5 })
 end)
 
@@ -213,11 +217,4 @@ if opts.lsp then
         },
     })
     vim.lsp.enable("rust_analyzer")
-    vim.api.nvim_create_autocmd("LspAttach", {
-        callback = function(args)
-            if opts.inlay_hints then
-                vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
-            end
-        end,
-    })
 end

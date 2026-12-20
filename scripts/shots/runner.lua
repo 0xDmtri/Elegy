@@ -32,4 +32,28 @@ function M.wait_for(what, timeout, interval, ready)
     end
 end
 
+-- Only these captures go in the README and the offline preview.
+M.previews = { blink = "blink", lua = "lua", solidity = "solidity" }
+for _, prefix in ipairs({ "", "day-" }) do
+    M.previews[prefix .. "rust-context"] = prefix .. "rust"
+    for _, name in ipairs({ "editing", "diff", "quickfix", "gitcommit" }) do
+        M.previews[prefix .. name] = prefix .. name
+    end
+end
+
+--- Validate the complete set from this run before updating any documentation.
+function M.publish(staging, destination)
+    local files = require("files")
+    local images = {}
+    for name, target in vim.spairs(M.previews) do
+        local path = vim.fs.joinpath(staging, name .. ".png")
+        local image = assert(files.read(path))
+        assert(image:sub(1, 8) == "\137PNG\r\n\26\n" and image:sub(-8, -5) == "IEND", "invalid PNG: " .. path)
+        images[target] = image
+    end
+    for name, image in vim.spairs(images) do
+        files.write(vim.fs.joinpath(destination, name .. ".png"), image)
+    end
+end
+
 return M

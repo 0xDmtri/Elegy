@@ -6,11 +6,13 @@
 -- It checks one of the two palettes: Night, or Day when its argument is "day".
 -- `make check` runs it for both. Exits 1 when a check fails.
 
-local root = vim.fs.dirname(vim.fs.dirname(vim.fs.abspath(debug.getinfo(1, "S").source:sub(2))))
+local read = require("files").read
+local root = vim.env.ELEGY_ROOT
 local runtime = vim.fs.joinpath(root, "nvim")
 vim.opt.rtp:prepend(runtime)
 
 --- The palette under test, and where each app keeps it.
+assert(#arg == 0 or (#arg == 1 and arg[1] == "day"), "usage: scripts/run.sh scripts/check.lua [day]")
 local variant = arg[1] == "day" and "day" or "night"
 local day = variant == "day"
 local background = day and "light" or "dark"
@@ -57,16 +59,6 @@ end
 
 local function is_hex(value)
     return type(value) == "string" and value:match("^#%x%x%x%x%x%x$") ~= nil
-end
-
-local function read(path)
-    local file = io.open(path, "r")
-    if not file then
-        return nil
-    end
-    local text = file:read("*a")
-    file:close()
-    return text
 end
 
 local function lua_files(dir)
@@ -225,7 +217,7 @@ check("the palette has exactly the documented roles, each a #rrggbb colour", fun
     end
     for key in pairs(raw) do
         if not known[key] then
-            problem("%s isn't a role of docs/palette.md", key)
+            problem("%s isn't a role of %s", key, palette_doc)
         end
     end
     if raw.none ~= "NONE" then
@@ -235,22 +227,24 @@ end)
 
 check("the palette matches " .. palette_doc, function()
     local path = os.getenv("ELEGY_PALETTE_DOC") or vim.fs.joinpath(root, palette_doc)
-    local doc = read(path)
-    if not doc then
-        return ("no %s"):format(path)
-    end
+    local doc = assert(read(path))
     local raw = dofile(palette_file)
-    local seen = 0
+    local seen = {}
     for role, hex in doc:gmatch("|%s*`([%w_]+)`%s*|%s*`(#%x%x%x%x%x%x)`%s*|") do
-        seen = seen + 1
-        if raw[role] == nil then
-            problem("%s (%s) is in the document, not in palette.lua", role, hex)
+        if seen[role] then
+            problem("%s lists %s twice", palette_doc, role)
+        end
+        seen[role] = true
+        if not is_hex(raw[role]) then
+            problem("%s is not a palette colour in %s", role, variant)
         elseif raw[role]:lower() ~= hex:lower() then
-            problem("%s is %s in palette.lua, %s in the document", role, raw[role], hex)
+            problem("%s is %s in %s, %s in %s", role, raw[role], variant, hex, palette_doc)
         end
     end
-    if seen ~= #roles then
-        problem("the document lists %d roles, expected %d", seen, #roles)
+    for _, role in ipairs(roles) do
+        if not seen[role] then
+            problem("%s is missing a valid colour for %s", palette_doc, role)
+        end
     end
 end)
 
@@ -308,7 +302,8 @@ end)
 
 check("the Codex app import targets the correct appearance and palette", function()
     local path = vim.fs.joinpath(root, "codex", "elegy-" .. variant .. ".txt")
-    local json = assert(read(path):match("^codex%-theme%-v1:([^\n]+)\n$"), "expected a single Codex import line")
+    local text = assert(read(path))
+    local json = assert(text:match("^codex%-theme%-v1:([^\n]+)\n$"), "expected a single Codex import line")
     local import = vim.json.decode(json)
     local theme = import.theme
     if import.variant ~= background or import.codeThemeId ~= (day and "xcode" or "catppuccin") then
@@ -350,7 +345,7 @@ check("groups name palette roles, never a colour of their own", function()
     assert(#files > 0, "no highlight modules found in nvim/lua/elegy/groups")
     vim.list_extend(files, lua_files("lua/lualine"))
     for _, path in ipairs(files) do
-        for n, line in ipairs(vim.split(read(path), "\n")) do
+        for n, line in ipairs(vim.split(assert(read(path)), "\n")) do
             local code = line:gsub("%-%-.*$", "")
             if code:match("#%x%x%x") then
                 problem("%s:%d has a raw colour: %s", vim.fs.relpath(root, path), n, vim.trim(line))
@@ -509,7 +504,7 @@ check("the standard treesitter captures are all defined", function()
 end)
 
 check("every capture of the installed treesitter queries resolves to a themed group", function()
-    local site = os.getenv("ELEGY_SITE") or vim.fs.joinpath(vim.env.HOME, ".local/share/nvim/site")
+    local site = vim.env.ELEGY_SITE
     local files = vim.fn.glob(vim.fs.joinpath(site, "queries/*/highlights.scm"), true, true)
     if #files == 0 then
         return ("no queries in %s"):format(site)
@@ -520,7 +515,7 @@ check("every capture of the installed treesitter queries resolves to a themed gr
     for _, path in ipairs(files) do
         local lang = vim.fs.basename(vim.fs.dirname(path))
         -- Comments and string literals (CSS's "@media") aren't captures.
-        local query = read(path):gsub(";[^\n]*", ""):gsub('"[^"\n]*"', '""')
+        local query = assert(read(path)):gsub(";[^\n]*", ""):gsub('"[^"\n]*"', '""')
         for capture in query:gmatch("@([%a][%w_.]*)") do
             local head = capture:match("^[^.]+")
             if not plain[head] and not capture:match("^_") then

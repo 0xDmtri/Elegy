@@ -7,12 +7,13 @@
 -- on `:colorscheme elegy`. Either way it then switches to Day and back through
 -- 'background'. Exits 1 when something is off.
 
-local script = vim.fs.abspath(debug.getinfo(1, "S").source:sub(2))
-local root = vim.fs.dirname(vim.fs.dirname(script))
+local root = vim.env.ELEGY_ROOT
+local script = vim.fs.joinpath(root, "scripts/smoke.lua")
 local plugins = assert(os.getenv("ELEGY_PLUGINS"), "run this with scripts/run.sh")
 local sandbox = assert(os.getenv("ELEGY_SANDBOX"), "run this with scripts/run.sh")
 local on_demand = arg[1] == "lazy"
 local restored = arg[1] == "restored"
+assert(#arg == 0 or (#arg == 1 and (on_demand or restored)), "expected no arguments, lazy or restored")
 
 local problems = {}
 local function expect(ok, fmt, ...)

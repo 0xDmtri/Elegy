@@ -36,8 +36,12 @@ function Client.spawn(cmd, args, cwd)
         stdio = { self.stdin, self.stdout, self.stderr },
     }, function()
         self.exited = true
+        self.process:close()
     end)
     if not process then
+        for _, pipe in ipairs({ self.stdin, self.stdout, self.stderr }) do
+            pipe:close()
+        end
         error(("can't start %s: %s"):format(cmd, err))
     end
     self.process = process

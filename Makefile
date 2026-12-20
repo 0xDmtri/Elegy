@@ -39,17 +39,11 @@ snapshot:
 # Render the review screenshots into shots/. SHOTS="rust syntax" picks some;
 # BACKGROUND=light renders Day, as shots/day-<name>.png.
 shots:
-	@ELEGY_BACKGROUND=$(BACKGROUND) scripts/run.sh scripts/shots.lua $(SHOTS)
+	@ELEGY_BACKGROUND="$(BACKGROUND)" scripts/run.sh scripts/shots.lua $(SHOTS)
 
 # Refresh the Neovim screenshots in the README and offline preview.
 screenshots:
-	@scripts/run.sh scripts/shots.lua rust syntax editing review diff
-	@ELEGY_BACKGROUND=light scripts/run.sh scripts/shots.lua rust editing review diff
-	@cp shots/rust-context.png docs/screenshots/rust.png
-	@cp shots/blink.png shots/lua.png shots/solidity.png docs/screenshots/
-	@cp shots/day-rust-context.png docs/screenshots/day-rust.png
-	@cp shots/editing.png shots/diff.png shots/quickfix.png shots/gitcommit.png docs/screenshots/
-	@cp shots/day-editing.png shots/day-diff.png shots/day-quickfix.png shots/day-gitcommit.png docs/screenshots/
+	@scripts/run.sh scripts/shots.lua --docs
 
 # Format the Lua sources (stylua.toml).
 fmt:

@@ -8,18 +8,15 @@
 -- Needs: the plugins and treesitter parsers (read from $ELEGY_PLUGINS and
 -- $ELEGY_SITE), uv for the renderer, and rust-analyzer for the Rust session.
 
-local root = vim.fs.dirname(vim.fs.dirname(vim.fs.abspath(debug.getinfo(1, "S").source:sub(2))))
-package.path = vim.fs.joinpath(root, "scripts/?.lua;") .. package.path
-
+local root = vim.env.ELEGY_ROOT
+local files = require("files")
 local Client = require("shots.rpc")
 local runner = require("shots.runner")
 local Screen = require("shots.screen")
 
 local sandbox = assert(os.getenv("ELEGY_SANDBOX"), "run this with scripts/run.sh")
-local out_dir = os.getenv("ELEGY_SHOTS_DIR") or vim.fs.joinpath(root, "shots")
--- Day is the same scenes with 'background' light, under names of their own.
-local day = os.getenv("ELEGY_BACKGROUND") == "light"
-local prefix = day and "day-" or ""
+local docs = arg[1] == "--docs"
+local out_dir = docs and vim.fs.joinpath(sandbox, "shots") or vim.env.ELEGY_SHOTS_DIR or vim.fs.joinpath(root, "shots")
 
 local function say(fmt, ...)
     io.stdout:write(fmt:format(...) .. "\n")
@@ -49,8 +46,8 @@ local function prepare_work(plain)
     run({ "git", "init", "-q", "-b", "main" }, work)
 
     local main_rs = vim.fs.joinpath(work, "rust/src/main.rs")
-    local now = table.concat(vim.fn.readfile(main_rs), "\n") .. "\n"
-    -- The committed version: one line differs, one is missing, one is extra.
+    local now = assert(files.read(main_rs))
+    -- The committed version supplies sample changes for the Git gutter.
     local before = now
     local function edit(pattern, replacement)
         local count
@@ -62,17 +59,18 @@ local function prepare_work(plain)
     edit("    tags: HashMap<String, Vec<u8>>,\n", "")
     edit("        self%.rpm >= REDLINE %- margin && self%.boost > 0%.5\n", "        self.rpm >= REDLINE - margin\n")
     edit('    car%.tags%.insert%("plate"%.to_owned%(%), b"VC\\x2d86"%.to_vec%(%)%);\n', "")
-    vim.fn.writefile(vim.split(before, "\n", { trimempty = true }), main_rs)
+    files.write(main_rs, before)
     run({ "git", "add", "-A" }, work)
     run({ "git", "commit", "-q", "-m", "Add the telemetry samples" }, work)
-    vim.fn.writefile(vim.split(now, "\n", { trimempty = true }), main_rs)
-    vim.fn.writefile({ "# Setup", "", "Lift, shift, repeat." }, vim.fs.joinpath(work, "SETUP.md"))
+    files.write(main_rs, now)
+    files.write(vim.fs.joinpath(work, "SETUP.md"), "# Setup\n\nLift, shift, repeat.\n")
     return work
 end
 
 ---@class shots.Session
 ---@field client shots.Client
 ---@field screen shots.Screen
+---@field prefix string
 local Session = {}
 Session.__index = Session
 
@@ -125,17 +123,22 @@ end
 --- Draw the screen to shots/<name>.png.
 function Session:shot(name)
     self:settle()
-    name = prefix .. name
+    name = self.prefix .. name
+    if docs and not runner.previews[name] then
+        return
+    end
     local json = vim.fs.joinpath(sandbox, name .. ".json")
     local png = vim.fs.joinpath(out_dir, name .. ".png")
-    vim.fn.writefile({ vim.json.encode(self.screen:export()) }, json)
+    files.write(json, vim.json.encode(self.screen:export()))
     local cmd = { "uv", "run", "--quiet", vim.fs.joinpath(root, "scripts/shots/render.py"), json, png }
     if self.terminal_bg then
         cmd = vim.list_extend({ "env", "ELEGY_TERMINAL_BG=" .. self.terminal_bg }, cmd)
     end
     run(cmd)
     self.shots[#self.shots + 1] = png
-    say("  %s", vim.fs.relpath(root, png) or png)
+    if not docs then
+        say("  %s", vim.fs.relpath(root, png) or png)
+    end
 end
 
 ---@class shots.Scene
@@ -150,13 +153,14 @@ end
 ---@field run fun(n: shots.Session)
 
 ---@param scene shots.Scene
-local function play(scene)
-    say("%s", scene.name)
+local function play(scene, background)
+    say("%s (%s)", scene.name, background)
     local work = prepare_work(scene.plain)
     local cols, rows = scene.cols or 118, scene.rows or 40
-    vim.uv.os_setenv("ELEGY_ROOT", root)
     local opts = vim.deepcopy(scene.opts or {})
-    opts.background = day and "light" or "dark"
+    opts.background = background
+    opts.scene = scene.name
+    opts.git = not scene.plain
     vim.uv.os_setenv("ELEGY_SHOT", vim.json.encode(opts))
 
     local nvim = vim.v.progpath
@@ -169,11 +173,13 @@ local function play(scene)
         end
     end
 
-    local session =
-        setmetatable({ client = client, screen = screen, shots = {}, terminal_bg = scene.terminal_bg }, Session)
-    if day then
-        session.terminal_bg = scene.terminal_bg_day
-    end
+    local session = setmetatable({
+        client = client,
+        screen = screen,
+        shots = {},
+        prefix = background == "light" and "day-" or "",
+        terminal_bg = background == "light" and scene.terminal_bg_day or scene.terminal_bg,
+    }, Session)
     local ok, err = xpcall(function()
         client:request("nvim_ui_attach", cols, rows, { rgb = true, ext_linegrid = true })
         session:settle()
@@ -187,8 +193,8 @@ local function play(scene)
       end
       return out
     ]])
-        for _, line in ipairs(problems) do
-            say("  ! %s", line)
+        if #problems > 0 then
+            error("screenshot setup failed:\n  " .. table.concat(problems, "\n  "), 0)
         end
         scene.run(session)
     end, debug.traceback)
@@ -199,18 +205,32 @@ local function play(scene)
     return ok and #session.shots > 0
 end
 
-local selected, err = runner.select(require("shots.scenes"), arg)
-if not selected then
-    io.stderr:write("elegy shots: " .. err .. "\n")
-    os.exit(1)
-end
-
-vim.fn.mkdir(out_dir, "p")
-
-local failed = 0
-for _, scene in ipairs(selected) do
-    if not play(scene) then
-        failed = failed + 1
+local function render(background, names)
+    local selected, err = runner.select(require("shots.scenes"), names)
+    if not selected then
+        io.stderr:write("elegy shots: " .. err .. "\n")
+        os.exit(1)
+    end
+    vim.fn.mkdir(out_dir, "p")
+    local failed = false
+    for _, scene in ipairs(selected) do
+        if not play(scene, background) then
+            failed = true
+        end
+    end
+    if failed then
+        os.exit(1)
     end
 end
-os.exit(failed == 0 and 0 or 1)
+
+if docs then
+    assert(#arg == 1, "--docs takes no scene names")
+    render("dark", { "rust", "syntax", "editing", "review", "diff" })
+    render("light", { "rust", "editing", "review", "diff" })
+    runner.publish(out_dir, vim.fs.joinpath(root, "docs/screenshots"))
+    say("elegy: refreshed the Neovim previews in docs/screenshots")
+else
+    local background = vim.env.ELEGY_BACKGROUND or ""
+    assert(background == "" or background == "light" or background == "dark", "BACKGROUND must be dark or light")
+    render(background == "" and "dark" or background, arg)
+end

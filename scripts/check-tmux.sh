@@ -171,14 +171,13 @@ wait_for() {
         cp "$tmp/screen" "$tmp/screen.last"
         screen >"$tmp/screen"
         grep -Eq -- "$1" "$tmp/screen"
-        if [ "$?" -eq "$want" ] && cmp -s "$tmp/screen" "$tmp/screen.last"; then
+        if [ "$?" -eq "$want" ] && [ -s "$tmp/screen" ] && cmp -s "$tmp/screen" "$tmp/screen.last"; then
             return 0
         fi
         tries=$((tries + 1))
         sleep 0.1
     done
-    grep -Eq -- "$1" "$tmp/screen"
-    [ "$?" -eq "$want" ]
+    return 1
 }
 
 # A run of the screen with these colours whose text has this in it.
@@ -307,7 +306,7 @@ suite() {
     status=$?
     [ "$status" -eq 0 ] || problem "source-file exited with $status"
     [ -z "$output" ] || problem "it said: $output"
-    messages=$(theme show-messages 2>/dev/null | grep -i "elegy.conf" | grep -v "source-file" || true)
+    messages=$(theme show-messages 2>/dev/null | grep -F "${conf##*/}" | grep -v "source-file" || true)
     [ -z "$messages" ] || problem "the server logged: $messages"
     done_check
 

@@ -1,7 +1,7 @@
 -- Codex app imports contain a built-in syntax preset and a custom UI palette.
 -- Codex CLI reads TextMate scopes from a separate plist.
-local root = debug.getinfo(1, "S").source:sub(2):match("^(.*)scripts/codex%.lua$") or ""
-local dir = root .. "codex/"
+local files = require("files")
+local runtime = vim.env.ELEGY_ROOT .. "/nvim/lua/elegy/"
 
 local function desktop(c, variant, preset, contrast)
     -- Keep the import on one line with stable key order for Git and clipboard use.
@@ -89,30 +89,15 @@ local function terminal(c, name)
     return table.concat(lines, "\n") .. "\n"
 end
 
-local function output(filename, content)
-    local path = dir .. filename
-    if arg[1] == "--write" then
-        local file = assert(io.open(path, "w"))
-        assert(file:write(content))
-        assert(file:close())
-    else
-        local file = assert(io.open(path, "r"))
-        local saved = assert(file:read("*a"))
-        assert(file:close())
-        assert(saved == content, path .. " differs from the palette. Run make codex")
-    end
-end
-
+local outputs = {}
 local function theme(name, palette, variant, preset, contrast)
-    local c = dofile(root .. "nvim/lua/elegy/" .. palette)
+    local c = dofile(runtime .. palette)
     local stem = "elegy-" .. name:lower()
-    output(stem .. ".txt", desktop(c, variant, preset, contrast))
-    output(stem .. ".tmTheme", terminal(c, name))
+    outputs[stem .. ".txt"] = desktop(c, variant, preset, contrast)
+    outputs[stem .. ".tmTheme"] = terminal(c, name)
 end
 
-if arg[1] == "--write" then
-    vim.fn.mkdir(dir, "p")
-end
 theme("Night", "palette.lua", "dark", "catppuccin", 60)
 theme("Day", "day.lua", "light", "xcode", 45)
+files.generate("codex", outputs)
 print("elegy: Codex app and CLI themes match both palettes")

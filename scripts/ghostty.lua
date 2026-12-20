@@ -1,6 +1,6 @@
 -- Both themes are standalone: Lua is needed only to generate or check them.
-local root = debug.getinfo(1, "S").source:sub(2):match("^(.*)scripts/ghostty%.lua$") or ""
-local runtime = root .. "nvim/lua/elegy/"
+local files = require("files")
+local runtime = vim.env.ELEGY_ROOT .. "/nvim/lua/elegy/"
 local terminal = dofile(runtime .. "groups/terminal.lua")
 local blend = dofile(runtime .. "util.lua").blend
 
@@ -36,21 +36,8 @@ local function render(name, c)
     return table.concat(lines, "\n") .. "\n"
 end
 
-local function theme(name, palette)
-    local path = root .. "ghostty/" .. name
-    local content = render(name, dofile(runtime .. palette))
-    if arg[1] == "--write" then
-        local file = assert(io.open(path, "w"))
-        assert(file:write(content))
-        assert(file:close())
-    else
-        local file = assert(io.open(path, "r"))
-        local saved = assert(file:read("*a"))
-        file:close()
-        assert(saved == content, path .. " differs from the palette; run make ghostty")
-        print("elegy: Ghostty " .. name .. " colors and 16 ANSI slots match the palette")
-    end
-end
-
-theme("Elegy", "palette.lua")
-theme("Elegy Day", "day.lua")
+files.generate("ghostty", {
+    Elegy = render("Elegy", dofile(runtime .. "palette.lua")),
+    ["Elegy Day"] = render("Elegy Day", dofile(runtime .. "day.lua")),
+})
+print("elegy: Ghostty colors and 16 ANSI slots match both palettes")

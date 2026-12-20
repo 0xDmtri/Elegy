@@ -12,10 +12,8 @@ function Screen.new(width, height)
     self.hls = {}
     self.default = { fg = 0xffffff, bg = 0x000000, sp = 0xff0000 }
     self.cursor = { row = 0, col = 0 }
-    self.mode = "normal"
     self.modes = {}
     self.busy = false
-    self.flushes = 0
     self.last_flush = vim.uv.hrtime()
     self:resize(width, height)
     return self
@@ -90,8 +88,7 @@ function handlers:mode_info_set(_, modes)
     self.modes = modes
 end
 
-function handlers:mode_change(name, index)
-    self.mode = name
+function handlers:mode_change(_, index)
     self.mode_index = index
 end
 
@@ -104,7 +101,6 @@ function handlers:busy_stop()
 end
 
 function handlers:flush()
-    self.flushes = self.flushes + 1
     self.last_flush = vim.uv.hrtime()
 end
 

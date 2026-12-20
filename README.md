@@ -45,11 +45,6 @@ status line. Your font, opacity, blur, keybindings and `palette-generate`
 setting stay yours. Explicit colors in the main config override the theme.
 Tested with Ghostty 1.4.1.
 
-**Optional:** [Generate the door print](wallpaper/README.md) for a full-window
-background made from the illustrations on Yago’s wrap. Ghostty switches the
-print between Night and Day. Transparent Neovim shows it through the editor.
-The standard themes remain plain.
-
 ## tmux
 
 ![tmux status line with prefix active and with a zoomed pane](docs/screenshots/tmux.png)
@@ -250,10 +245,9 @@ require("elegy").setup({
 #### Transparency
 
 With `transparent = true`, Normal, floats, the statusline and the tabline have
-no background; the popup menu, the cursor line, selections, diffs and the
-treesitter context keep theirs. Match the terminal background to the editor:
-Day expects a light backdrop, Night a dark one. Desktop wallpaper and terminal
-opacity affect the contrast.
+no background. The popup menu, the cursor line, selections, diffs and the
+treesitter context keep theirs. Use a light terminal background for Day and
+a dark one for Night. Terminal opacity affects contrast.
 
 With [transparent.nvim](https://github.com/xiyaowong/transparent.nvim) nothing
 needs configuring: `"auto"` follows `vim.g.transparent_enabled`, and
@@ -301,17 +295,22 @@ make fmt          # format Lua with stylua
 ```
 
 The Neovim tests ignore your config and keep data in a temporary directory.
+Set `NVIM_BIN` to test a specific Neovim executable.
 `make test-ghostty` resolves both names and the pair in a temporary config (set
 `GHOSTTY` to the executable if needed). `make test-tmux` checks styles and
 rendered output on isolated servers with tmux 3.8.
 
-`make smoke`, `make shots` and `make snapshot` read plugins from
-`~/.local/share/nvim/lazy` (set `ELEGY_PLUGINS` for another location).
-`make shots` uses [uv](https://docs.astral.sh/uv/) for rendering. The
-`rust` scene also needs rust-analyzer.
-Use [scene names](scripts/shots/scenes.lua) for `SHOTS`. Unknown names fail
-before rendering. A timeout fails the scene. `make screenshots` updates the
-README and preview images only after both Night and Day render successfully.
+The scripts look for plugins in `lazy/` and Treesitter parsers and queries
+in `site/` under your Neovim data directory. They respect `XDG_DATA_HOME`
+and `NVIM_APPNAME`. Set `ELEGY_PLUGINS` or `ELEGY_SITE` to override either path.
+
+`make shots` uses [uv](https://docs.astral.sh/uv/) for rendering. Install
+Hack Nerd Font Mono for the same icons as the previews. Pick
+[scenes](scripts/shots/scenes.lua) with `SHOTS` and set `BACKGROUND` to
+`dark` or `light`. The `terminal` scene needs no plugins. The `rust` scene
+requires rust-analyzer. Missing plugins and timeouts fail the scene.
+`make screenshots` renders both variants in a temporary directory and checks
+the complete set before updating the README and preview images.
 
 [Day](nvim/lua/elegy/day.lua) and [Night](nvim/lua/elegy/palette.lua) define
 the shared colors. `make check` compares them with the palette guides and

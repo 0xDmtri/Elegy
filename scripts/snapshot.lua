@@ -2,12 +2,10 @@
 -- scripts/data/plugin_groups.txt for the coverage checks in scripts/check.lua.
 --
 -- Run it with `make snapshot` (which keeps Neovim's data, state and cache in a
--- temporary directory) after plugins are updated. It needs the plugins
--- themselves, in $ELEGY_PLUGINS (default ~/.local/share/nvim/lazy); it only
--- reads them.
+-- temporary directory) after plugins are updated. It only reads $ELEGY_PLUGINS.
 
-local root = vim.fs.dirname(vim.fs.dirname(vim.fs.abspath(debug.getinfo(1, "S").source:sub(2))))
-local plugins = os.getenv("ELEGY_PLUGINS") or vim.fs.joinpath(vim.env.HOME, ".local/share/nvim/lazy")
+local files = require("files")
+local plugins = vim.env.ELEGY_PLUGINS
 
 local names = {
     "plenary.nvim",
@@ -121,6 +119,10 @@ end)
 try("crates", function()
     require("crates").setup({})
 end)
+if failed then
+    io.stderr:write("snapshot: plugin setup failed, leaving the saved groups untouched\n")
+    os.exit(1)
+end
 vim.wait(500)
 
 local lines = {
@@ -151,7 +153,6 @@ end
 table.sort(groups)
 vim.list_extend(lines, groups)
 
-local out = vim.fs.joinpath(root, "scripts/data/plugin_groups.txt")
-vim.fn.writefile(lines, out)
+local out = "scripts/data/plugin_groups.txt"
+files.write(vim.fs.joinpath(vim.env.ELEGY_ROOT, out), table.concat(lines, "\n") .. "\n")
 io.stdout:write(("snapshot: %d groups written to %s\n"):format(#groups, out))
-os.exit(failed and 1 or 0)
