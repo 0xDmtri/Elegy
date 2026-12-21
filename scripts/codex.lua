@@ -1,8 +1,18 @@
--- Codex CLI reads TextMate scopes from a plist per palette.
 local files = require("files")
 local runtime = vim.env.ELEGY_ROOT .. "/nvim/lua/elegy/"
 
-local function theme(c, name)
+-- Desktop selects syntax by ID. Elegy supplies the six interface colours.
+local function desktop(c, variant, contrast)
+    -- Stable key order and a single line for the clipboard.
+    local format = 'codex-theme-v1:{"codeThemeId":"codex","theme":{"accent":"%s","accentSource":"custom",'
+        .. '"contrast":%d,"fonts":{"code":null,"ui":null},"ink":"%s","opaqueWindows":true,'
+        .. '"semanticColors":{"diffAdded":"%s","diffRemoved":"%s","skill":"%s"},'
+        .. '"surface":"%s"},"variant":"%s"}\n'
+    return format:format(c.keyword, contrast, c.fg, c.git_add, c.git_delete, c.func, c.bg_base, variant)
+end
+
+-- Codex CLI reads Elegy's TextMate scopes from a plist per palette.
+local function cli(c, name)
     local lines = {
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<plist version="1.0">',
@@ -79,16 +89,20 @@ local function theme(c, name)
     return table.concat(lines, "\n") .. "\n"
 end
 
+local day = dofile(runtime .. "day.lua")
+local night = dofile(runtime .. "palette.lua")
 local outputs = {
-    ["elegy-night.tmTheme"] = theme(dofile(runtime .. "palette.lua"), "Night"),
-    ["elegy-day.tmTheme"] = theme(dofile(runtime .. "day.lua"), "Day"),
+    ["elegy-day.txt"] = desktop(day, "light", 45),
+    ["elegy-night.txt"] = desktop(night, "dark", 60),
+    ["elegy-day.tmTheme"] = cli(day, "Day"),
+    ["elegy-night.tmTheme"] = cli(night, "Night"),
 }
 files.generate("codex", outputs)
 
--- A separate import could select a preset without ever using our syntax colours.
+-- Check both formats even if a new file has a different name.
 for name in vim.fs.dir(vim.fs.joinpath(vim.env.ELEGY_ROOT, "codex")) do
-    if vim.startswith(name, "elegy-") then
+    if vim.endswith(name, ".txt") or vim.endswith(name, ".tmTheme") then
         assert(outputs[name], "codex/" .. name .. " is outside the palette generator")
     end
 end
-print("elegy: Codex CLI themes match both palettes")
+print("elegy: Codex desktop interface colours and CLI themes match both palettes")

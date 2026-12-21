@@ -343,6 +343,31 @@ check("Day and Night have the same roles, and no colour in common where it matte
     end
 end)
 
+check("the Codex desktop import contains one appearance and the expected settings", function()
+    local path = vim.fs.joinpath(root, "codex", "elegy-" .. variant .. ".txt")
+    local line = assert(read(path))
+    local json = assert(line:match("^codex%-theme%-v1:([^\r\n]+)\n$"), "expected one desktop theme line")
+    local import = vim.json.decode(json)
+    if import.variant ~= background or import.codeThemeId ~= "codex" then
+        problem("expected %s appearance and native Codex syntax", background)
+    end
+    local expected = {
+        accent = palette.keyword,
+        accentSource = "custom",
+        contrast = day and 45 or 60,
+        fonts = { code = vim.NIL, ui = vim.NIL },
+        ink = palette.fg,
+        opaqueWindows = true,
+        semanticColors = { diffAdded = palette.git_add, diffRemoved = palette.git_delete, skill = palette.func },
+        surface = palette.bg_base,
+    }
+    for key, value in vim.spairs(expected) do
+        if not vim.deep_equal(import.theme[key], value) then
+            problem("Codex %s: expected %s, got %s", key, vim.inspect(value), vim.inspect(import.theme[key]))
+        end
+    end
+end)
+
 check("the Codex desktop colour guide and swatches match the palette", function()
     local readme = assert(read(vim.fs.joinpath(root, "README.md")))
     local html = assert(read(vim.fs.joinpath(root, "docs/preview.html")))

@@ -11,7 +11,7 @@ wheel as ink. The door magenta, lamp cyan and bumper green keep their roles.
 | ![Day terminal and tmux](docs/screenshots/day-terminal.png) | ![Night terminal and tmux](docs/screenshots/terminal.png) |
 
 Each theme works independently. [lazy.nvim](#install) can install Elegy
-directly from GitHub. For the Codex desktop app, use the [interface colors](#desktop-app).
+directly from GitHub. Codex desktop has a [one-line import](#desktop-app) for each mode.
 For Ghostty, tmux, the Codex CLI, Obsidian or the [offline preview](docs/preview.html),
 clone the repository and run the shell commands from its root.
 
@@ -96,10 +96,18 @@ the server, so if clients disagree the last event wins.
 
 ### Desktop app
 
-In [Settings → Appearance](https://learn.chatgpt.com/docs/reference/settings#appearance),
-select light mode and enter the Day colors, then select dark mode and enter
-the Night colors. Look under **Advanced** for additional color controls.
-Choose **System** to follow your device’s appearance.
+1. Copy the full line from **[Day](codex/elegy-day.txt)** for light mode or
+   **[Night](codex/elegy-night.txt)** for dark mode.
+2. In [Settings → Appearance](https://learn.chatgpt.com/docs/reference/settings#appearance),
+   select the matching mode. Click **Import** beside **Theme** and paste the line.
+3. To follow your device, import both modes separately and choose **System**.
+
+Elegy sets the interface and diff colors. Both imports select Codex’s built-in
+syntax highlighting (`"codeThemeId":"codex"`), default fonts and opaque windows.
+The [CLI themes](#cli) include Elegy’s own syntax colors.
+
+<details>
+<summary>Set the colors manually to keep your current fonts and syntax theme</summary>
 
 | Interface color | Day | Night |
 | --- | --- | --- |
@@ -110,8 +118,7 @@ Choose **System** to follow your device’s appearance.
 | Removed lines | `#b3283c` | `#f66475` |
 | Skill | `#006278` | `#76d5e6` |
 
-These settings leave code highlighting unchanged. For Elegy syntax
-highlighting in Codex, use the [CLI themes](#cli).
+</details>
 
 ### CLI
 
@@ -310,7 +317,7 @@ The theme ships `lualine.themes.elegy`. `theme = "auto"` picks it up; so does
 make test         # palette parity, Neovim checks and lazy.nvim smoke tests
 make test-ports   # native checks with Ghostty and tmux installed
 make ghostty      # regenerate both Ghostty themes after a palette change
-make codex        # regenerate both Codex CLI themes
+make codex        # regenerate Codex desktop imports and CLI themes
 make obsidian     # regenerate the Obsidian stylesheet for both appearances
 make check        # static palette checks and Neovim tests without plugins
 make smoke        # lazy.nvim with lualine and transparent.nvim
