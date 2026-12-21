@@ -277,6 +277,35 @@ check("the offline preview uses the same colours as the theme", function()
     end
 end)
 
+check("Slack imports and both guides use the four palette colours in Slack's order", function()
+    local path = vim.fs.joinpath(root, "slack", "elegy-" .. variant .. ".txt")
+    local line = table.concat({ palette.bg_base, palette.func, palette.string, palette.keyword }, ",")
+    if read(path) ~= line .. "\n" then
+        problem("expected one Slack import line: %s", line)
+    end
+    local readme = assert(read(vim.fs.joinpath(root, "README.md")))
+    local html = assert(read(vim.fs.joinpath(root, "docs/preview.html")))
+    local slack = assert(readme:match("\n## Slack\n(.-)\n## "), "missing Slack section")
+    local label = day and "Day" or "Night"
+    if slack:match("%*%*" .. label .. "%*%*[^\n]*\n%s*```text\n([^\n]+)\n```") ~= line then
+        problem("README: incorrect Slack %s import", variant)
+    end
+    if not html:find('<code class="' .. variant .. '">' .. line .. "</code>", 1, true) then
+        problem("preview: missing Slack %s import", variant)
+    end
+end)
+
+check("Slack selection, presence and notifications stand out on the navigation and sidebar", function()
+    for _, bg in ipairs({ "bg_base", day and "bg_float" or "bg_dim" }) do
+        for _, role in ipairs({ "func", "string", "keyword" }) do
+            local ratio = contrast(palette[role], palette[bg])
+            if ratio < 4.5 then
+                problem("Slack %s on %s is %.2f:1", role, bg, ratio)
+            end
+        end
+    end
+end)
+
 check("Obsidian text stays readable on notes, sidebars, selections and code blocks", function()
     local css = assert(read(vim.fs.joinpath(root, "obsidian/theme.css")))
     local block = assert(css:match("%.theme%-" .. background .. "%s*{([^}]+)}"))

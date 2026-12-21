@@ -1,4 +1,4 @@
-.PHONY: test check smoke snapshot shots screenshots fmt ghostty codex obsidian test-ghostty test-tmux test-ports
+.PHONY: test check smoke snapshot shots screenshots fmt ghostty codex obsidian slack test-ghostty test-tmux test-ports
 
 test: check smoke
 
@@ -10,6 +10,7 @@ check:
 	@scripts/run.sh scripts/ghostty.lua
 	@scripts/run.sh scripts/codex.lua
 	@scripts/run.sh scripts/obsidian.lua
+	@scripts/run.sh scripts/slack.lua
 	@scripts/run.sh scripts/check-shots.lua
 
 # Generate the standalone theme from the same roles used by :terminal.
@@ -23,6 +24,10 @@ codex:
 # Both appearances live in one standalone stylesheet.
 obsidian:
 	@scripts/run.sh scripts/obsidian.lua --write
+
+# Generate the four-color Slack imports and sidebar previews.
+slack:
+	@scripts/run.sh scripts/slack.lua --write
 
 test-ports: test-ghostty test-tmux
 

@@ -1,7 +1,7 @@
 # Elegy
 
 Two palettes for **[Ghostty](#ghostty), [tmux](#tmux), [Codex](#codex),
-[Obsidian](#obsidian) and [Neovim](#neovim)**,
+[Obsidian](#obsidian), [Slack](#slack) and [Neovim](#neovim)**,
 inspired by [Yago’s ’90 Elegy](docs/references.md) in GTA VI. Night puts
 pearl lettering on graphite. Day uses the pearl roof as paper and the front
 wheel as ink. The door magenta, lamp cyan and bumper green keep their roles.
@@ -11,7 +11,8 @@ wheel as ink. The door magenta, lamp cyan and bumper green keep their roles.
 | ![Day terminal and tmux](docs/screenshots/day-terminal.png) | ![Night terminal and tmux](docs/screenshots/terminal.png) |
 
 Each theme works independently. [lazy.nvim](#install) can install Elegy
-directly from GitHub. Codex desktop has a [one-line import](#desktop-app) for each mode.
+directly from GitHub. [Codex desktop](#desktop-app) and [Slack](#slack) each
+have one-line imports for Day and Night.
 For Ghostty, tmux, the Codex CLI, Obsidian or the [offline preview](docs/preview.html),
 clone the repository and run the shell commands from its root.
 
@@ -160,6 +161,37 @@ Markdown in Neovim. The theme keeps your fonts and accent color setting.
 3. Restart Obsidian and select **Elegy** under **Settings → Appearance → Themes**.
    Set **Base color scheme** to **Light** for Day, **Dark** for Night or
    **Adapt to system** to follow your device.
+
+## Slack
+
+| [Day](slack/elegy-day.txt) | [Night](slack/elegy-night.txt) |
+| --- | --- |
+| ![Elegy Day Slack sidebar mockup](slack/elegy-day.svg) | ![Elegy Night Slack sidebar mockup](slack/elegy-night.svg) |
+
+Lamp cyan marks the selected channel, bumper green shows who’s online and
+door magenta marks mentions. Slack derives the sidebar and text shades
+from your settings, so they may differ from these mockups.
+
+**Day** · Light mode
+
+```text
+#f6f3f5,#006278,#256620,#a31388
+```
+
+**Night** · Dark mode
+
+```text
+#171620,#76d5e6,#95e990,#f181e6
+```
+
+1. Click your profile picture and open [Preferences → Appearance](https://slack.com/help/articles/205166337-Change-your-Slack-theme).
+   Start with a light sidebar for Day or a dark one for Night.
+2. Under **Custom theme → Import**, paste one line and click **Apply**.
+3. Turn off **Window gradient** for flat colors. For Day, leave **Darker sidebars**
+   off. Close Preferences and click **Save changes**.
+
+Slack can keep the previous theme’s text brightness. If the top bar is
+hard to read, pick a theme with matching brightness first, then import again.
 
 ## Neovim
 
@@ -319,6 +351,7 @@ make test-ports   # native checks with Ghostty and tmux installed
 make ghostty      # regenerate both Ghostty themes after a palette change
 make codex        # regenerate Codex desktop imports and CLI themes
 make obsidian     # regenerate the Obsidian stylesheet for both appearances
+make slack        # regenerate the Slack imports and sidebar previews
 make check        # static palette checks and Neovim tests without plugins
 make smoke        # lazy.nvim with lualine and transparent.nvim
 make shots        # render Night in shots/
@@ -351,4 +384,4 @@ the complete set before updating the README and preview images.
 [Day](nvim/lua/elegy/day.lua) and [Night](nvim/lua/elegy/palette.lua) define
 the shared colors. `make check` compares them with the palette guides and
 offline preview, validates the standalone tmux colors and checks the generated
-Ghostty, Codex and Obsidian themes against the shared palettes.
+Ghostty, Codex, Obsidian and Slack themes against the shared palettes.

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="284" viewBox="0 0 400 284">
+  <title>Elegy Night · Slack sidebar mockup</title>
+  <rect width="400" height="284" rx="12" fill="#171620"/>
+  <rect x="66" y="8" width="326" height="268" rx="9" fill="#111119"/>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#eae6eb">
+    <rect x="15" y="19" width="36" height="36" rx="9" fill="#eae6eb"/>
+    <text x="33" y="44" text-anchor="middle" font-size="21" font-weight="700" fill="#171620">E</text>
+    <g stroke="#eae6eb" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M24 89l9-8 9 8v10h-7v-6h-4v6h-7z"/>
+      <path d="M24 137h18v13H31l-5 4v-4h-2z"/>
+      <path d="M25 207h16l-2-4v-5a6 6 0 0 0-12 0v5zM31 210q2 3 4 0"/>
+      <path d="M150 32l4 4 4-4M361 26h-9v16h16v-9M360 34l11-11"/>
+    </g>
+    <g text-anchor="middle" font-size="12">
+      <text x="33" y="117">Home</text>
+      <text x="33" y="172">DMs</text>
+      <text x="33" y="228">Activity</text>
+    </g>
+    <text x="85" y="40" font-size="21" font-weight="700">Elegy</text>
+    <g fill="#c5c3cf" font-size="14">
+      <text x="85" y="73">Channels</text>
+      <text x="85" y="201">Direct messages</text>
+    </g>
+    <g font-size="16">
+      <text x="94" y="101" fill="#c5c3cf">#<tspan x="118">general</tspan></text>
+      <rect x="76" y="111" width="306" height="30" rx="6" fill="#76d5e6"/>
+      <text x="94" y="132" fill="#171620" font-weight="600">#<tspan x="118">telemetry</tspan></text>
+      <text x="94" y="163" font-weight="700">#<tspan x="118">track-days</tspan></text>
+      <rect x="342" y="147" width="30" height="20" rx="10" fill="#f181e6"/>
+      <text x="357" y="162" text-anchor="middle" font-weight="700" font-size="14" fill="#171620">3</text>
+      <circle cx="98" cy="224" r="5.5" fill="#95e990"/>
+      <text x="118" y="230">Alex</text>
+      <circle cx="98" cy="253" r="4.5" stroke="#c5c3cf" stroke-width="1.6" fill="none"/>
+      <text x="118" y="259" fill="#c5c3cf">Sam</text>
+    </g>
+  </g>
+</svg>

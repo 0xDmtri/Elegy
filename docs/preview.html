@@ -43,11 +43,16 @@ figure { display: none; margin: 0; }
 main:has(#editing:checked) .editing, main:has(#diff:checked) .diff, main:has(#quickfix:checked) .quickfix,
 main:has(#commit:checked) .commit, main:has(#terminal:checked) .terminal,
 main:has(#codex:checked) .codex, main:has(#lsp:checked) .lsp,
-main:has(#obsidian:checked) .obsidian { display: block; }
+main:has(#obsidian:checked) .obsidian, main:has(#slack:checked) .slack { display: block; }
 main:has(#rust:not(:checked)) .rust { display: none; }
 figure div { overflow-x: auto; }
 figure img { width: 100%; min-width: 690px; display: block; }
 .obsidian img { min-width: 0; max-width: 552px; margin-inline: auto; }
+.slack section { display: grid; grid-template-columns: minmax(0, 400px) 1fr; align-items: center; gap: 24px; padding: 24px; }
+.slack img { min-width: 0; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.slack h2 { font-size: 16px; margin: 0 0 12px; }
+.slack p { margin: 12px 0; color: var(--secondary); font-size: 14px; }
+.slack code { user-select: all; font: inherit; font-size: 14px; overflow-wrap: anywhere; color: var(--func); }
 figcaption { color: var(--secondary); font-size: 13px; padding: 12px 24px; background: var(--surface); }
 .day, :root:has(#day:checked) .night { display: none; }
 :root:has(#day:checked) .day { display: revert; }
@@ -84,6 +89,7 @@ i { font-style: normal; }
 footer { padding: 0 24px 22px; font-size: 13px; }
 small { color: var(--muted); font-size: inherit; }
 @media (max-width: 660px) {
+  .slack section { grid-template-columns: minmax(0, 400px); justify-content: center; gap: 16px; }
   .swatches { grid-template-columns: repeat(4, 1fr); row-gap: 12px; }
   .status, footer { font-size: 12px; gap: 1ch; }
   .status strong { padding-inline: 1ch; }
@@ -110,6 +116,7 @@ small { color: var(--muted); font-size: inherit; }
   <label><input type="radio" name="view" id="terminal">Terminal</label>
   <label><input type="radio" name="view" id="codex">Codex</label>
   <label><input type="radio" name="view" id="obsidian">Obsidian</label>
+  <label><input type="radio" name="view" id="slack">Slack</label>
 </div>
 <div class="rust">
 <section aria-label="Rust syntax mockup with relative line numbers">
@@ -142,6 +149,21 @@ small { color: var(--muted); font-size: inherit; }
     <img class="day" src="screenshots/day-obsidian.png" alt="Obsidian Day with mint tags, a Rust block, a tip and two tasks">
   </div>
   <figcaption>Obsidian · Reading view mockup of <a href="../samples/Shift%20points.md">Shift points</a> using Obsidian 1.15.1’s stylesheet.</figcaption>
+</figure>
+<figure class="slack">
+  <section aria-label="Slack custom theme">
+    <img class="day" src="../slack/elegy-day.svg" alt="Slack Day sidebar mockup with a cyan selected channel and magenta mention badge">
+    <img class="night" src="../slack/elegy-night.svg" alt="Slack Night sidebar mockup with a cyan selected channel and magenta mention badge">
+    <div>
+      <h2>Slack · <span class="day">Day</span><span class="night">Night</span></h2>
+      <p>Copy the line into Preferences → Appearance → Custom theme → Import.</p>
+      <code class="day">#f6f3f5,#006278,#256620,#a31388</code>
+      <code class="night">#171620,#76d5e6,#95e990,#f181e6</code>
+      <p class="day">Start with a light sidebar and leave Darker sidebars off.</p>
+      <p class="night">Start with a dark sidebar.</p>
+    </div>
+  </section>
+  <figcaption>Sidebar mockup · Slack sets the text colors. Turn off Window gradient for flat colors.</figcaption>
 </figure>
 <figure class="lsp">
   <div>
