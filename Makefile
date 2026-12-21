@@ -16,7 +16,7 @@ check:
 ghostty:
 	@scripts/run.sh scripts/ghostty.lua --write
 
-# Generate the desktop imports and terminal syntax themes for Codex.
+# Generate the two Codex CLI themes.
 codex:
 	@scripts/run.sh scripts/codex.lua --write
 

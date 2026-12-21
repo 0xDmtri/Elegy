@@ -1,18 +1,8 @@
--- Codex app imports contain a built-in syntax preset and a custom UI palette.
--- Codex CLI reads TextMate scopes from a separate plist.
+-- Codex CLI reads TextMate scopes from a plist per palette.
 local files = require("files")
 local runtime = vim.env.ELEGY_ROOT .. "/nvim/lua/elegy/"
 
-local function desktop(c, variant, preset, contrast)
-    -- Keep the import on one line with stable key order for Git and clipboard use.
-    local format = 'codex-theme-v1:{"codeThemeId":"%s","theme":{"accent":"%s","accentSource":"custom",'
-        .. '"contrast":%d,"fonts":{"code":null,"ui":null},"ink":"%s","opaqueWindows":true,'
-        .. '"semanticColors":{"diffAdded":"%s","diffRemoved":"%s","skill":"%s"},'
-        .. '"surface":"%s"},"variant":"%s"}\n'
-    return format:format(preset, c.keyword, contrast, c.fg, c.git_add, c.git_delete, c.func, c.bg_base, variant)
-end
-
-local function terminal(c, name)
+local function theme(c, name)
     local lines = {
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<plist version="1.0">',
@@ -89,15 +79,16 @@ local function terminal(c, name)
     return table.concat(lines, "\n") .. "\n"
 end
 
-local outputs = {}
-local function theme(name, palette, variant, preset, contrast)
-    local c = dofile(runtime .. palette)
-    local stem = "elegy-" .. name:lower()
-    outputs[stem .. ".txt"] = desktop(c, variant, preset, contrast)
-    outputs[stem .. ".tmTheme"] = terminal(c, name)
-end
-
-theme("Night", "palette.lua", "dark", "catppuccin", 60)
-theme("Day", "day.lua", "light", "xcode", 45)
+local outputs = {
+    ["elegy-night.tmTheme"] = theme(dofile(runtime .. "palette.lua"), "Night"),
+    ["elegy-day.tmTheme"] = theme(dofile(runtime .. "day.lua"), "Day"),
+}
 files.generate("codex", outputs)
-print("elegy: Codex app and CLI themes match both palettes")
+
+-- A separate import could select a preset without ever using our syntax colours.
+for name in vim.fs.dir(vim.fs.joinpath(vim.env.ELEGY_ROOT, "codex")) do
+    if vim.startswith(name, "elegy-") then
+        assert(outputs[name], "codex/" .. name .. " is outside the palette generator")
+    end
+end
+print("elegy: Codex CLI themes match both palettes")

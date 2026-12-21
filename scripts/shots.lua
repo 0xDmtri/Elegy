@@ -71,6 +71,7 @@ end
 ---@field client shots.Client
 ---@field screen shots.Screen
 ---@field prefix string
+---@field terminal_bg? string backdrop for a transparent screen
 local Session = {}
 Session.__index = Session
 
@@ -148,8 +149,6 @@ end
 ---@field plain? boolean use the sample files without Git
 ---@field cwd? string relative to the sample project
 ---@field opts? table given to scripts/shots/init.lua (elegy, lsp, cursorline, ...)
----@field terminal_bg? string what a transparent screen is drawn over
----@field terminal_bg_day? string the same, in Day
 ---@field run fun(n: shots.Session)
 
 ---@param scene shots.Scene
@@ -178,7 +177,6 @@ local function play(scene, background)
         screen = screen,
         shots = {},
         prefix = background == "light" and "day-" or "",
-        terminal_bg = background == "light" and scene.terminal_bg_day or scene.terminal_bg,
     }, Session)
     local ok, err = xpcall(function()
         client:request("nvim_ui_attach", cols, rows, { rgb = true, ext_linegrid = true })

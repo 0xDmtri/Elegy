@@ -384,12 +384,11 @@ return {
     },
 
     {
-        -- Check transparency against contrasting Rosé Pine and Dawn backgrounds.
+        -- Use the inactive pane colour to make any opaque regions stand out.
         name = "transparent",
         opts = { elegy = { transparent = true } },
-        terminal_bg = "#191724",
-        terminal_bg_day = "#faf4ed",
         run = function(n)
+            n.terminal_bg = n:lua("return require('elegy').palette().bg_dim")
             n:cmd("edit rust/src/main.rs")
             n:cmd("normal! 44Gzt")
             n:cmd("normal! 49G16|")

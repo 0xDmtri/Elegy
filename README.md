@@ -11,7 +11,7 @@ wheel as ink. The door magenta, lamp cyan and bumper green keep their roles.
 | ![Day terminal and tmux](docs/screenshots/day-terminal.png) | ![Night terminal and tmux](docs/screenshots/terminal.png) |
 
 Each theme works independently. [lazy.nvim](#install) can install Elegy
-directly from GitHub. The Codex app imports a single line from either theme.
+directly from GitHub. For the Codex desktop app, use the [interface colors](#desktop-app).
 For Ghostty, tmux, the Codex CLI, Obsidian or the [offline preview](docs/preview.html),
 clone the repository and run the shell commands from its root.
 
@@ -96,20 +96,22 @@ the server, so if clients disagree the last event wins.
 
 ### Desktop app
 
-![Codex app palette mockup with Night on the left and Day on the right](docs/screenshots/codex-app.png)
+In [Settings → Appearance](https://learn.chatgpt.com/docs/reference/settings#appearance),
+select light mode and enter the Day colors, then select dark mode and enter
+the Night colors. Look under **Advanced** for additional color controls.
+Choose **System** to follow your device’s appearance.
 
-*Color mockup for the desktop app. The CLI previews below use the live theme picker.*
+| Interface color | Day | Night |
+| --- | --- | --- |
+| Accent | `#a31388` | `#f181e6` |
+| Background | `#f6f3f5` | `#171620` |
+| Foreground | `#312f3a` | `#eae6eb` |
+| Added lines | `#146735` | `#8bd77c` |
+| Removed lines | `#b3283c` | `#f66475` |
+| Skill | `#006278` | `#76d5e6` |
 
-Open [Settings → Appearance](https://learn.chatgpt.com/docs/reference/settings#appearance).
-To save your current colors and fonts, use **Copy theme** before importing.
-Copy the whole line from [Day](codex/elegy-day.txt) into **Light theme → Import**
-and [Night](codex/elegy-night.txt) into **Dark theme → Import**.
-Choose **System** to switch between them automatically.
-
-The app uses door magenta for accents, lamp cyan for skills and the Git
-colors for additions and deletions. Both imports use an opaque sidebar
-and default fonts. Code blocks use the app’s built-in Xcode preset for
-Day and Catppuccin for Night.
+These settings leave code highlighting unchanged. For Elegy syntax
+highlighting in Codex, use the [CLI themes](#cli).
 
 ### CLI
 
@@ -308,7 +310,7 @@ The theme ships `lualine.themes.elegy`. `theme = "auto"` picks it up; so does
 make test         # palette parity, Neovim checks and lazy.nvim smoke tests
 make test-ports   # native checks with Ghostty and tmux installed
 make ghostty      # regenerate both Ghostty themes after a palette change
-make codex        # regenerate both Codex app imports and CLI themes
+make codex        # regenerate both Codex CLI themes
 make obsidian     # regenerate the Obsidian stylesheet for both appearances
 make check        # static palette checks and Neovim tests without plugins
 make smoke        # lazy.nvim with lualine and transparent.nvim

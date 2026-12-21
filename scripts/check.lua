@@ -184,11 +184,12 @@ check("loading it again, and after another colorscheme, gives the same groups", 
     if not vim.deep_equal(first, snapshot()) then
         problem("a second :colorscheme elegy changed some groups")
     end
-    vim.cmd.colorscheme("habamax") -- which also sets 'background' to dark
-    set_background()
+    vim.cmd.colorscheme("default")
+    vim.o.background = other.background
+    vim.o.background = background
     vim.cmd.colorscheme("elegy")
     if not vim.deep_equal(first, snapshot()) then
-        problem(":colorscheme elegy after habamax differs from a fresh load")
+        problem(":colorscheme elegy after a reset differs from a fresh load")
     end
 end)
 
@@ -342,21 +343,43 @@ check("Day and Night have the same roles, and no colour in common where it matte
     end
 end)
 
-check("the Codex app import targets the correct appearance and palette", function()
-    local path = vim.fs.joinpath(root, "codex", "elegy-" .. variant .. ".txt")
-    local text = assert(read(path))
-    local json = assert(text:match("^codex%-theme%-v1:([^\n]+)\n$"), "expected a single Codex import line")
-    local import = vim.json.decode(json)
-    local theme = import.theme
-    if import.variant ~= background or import.codeThemeId ~= (day and "xcode" or "catppuccin") then
-        problem("unexpected Codex variant or syntax preset for %s", variant)
+check("the Codex desktop colour guide and swatches match the palette", function()
+    local readme = assert(read(vim.fs.joinpath(root, "README.md")))
+    local html = assert(read(vim.fs.joinpath(root, "docs/preview.html")))
+    local interface = {
+        Accent = "keyword",
+        Background = "bg_base",
+        Foreground = "fg",
+        ["Added lines"] = "git_add",
+        ["Removed lines"] = "git_delete",
+        Skill = "func",
+    }
+    for label, role in pairs(interface) do
+        local light, dark = readme:match("| " .. label .. " | `(#%x+)` | `(#%x+)` |")
+        if (day and light or dark) ~= palette[role] then
+            problem("README: Codex %s should be %s", label, palette[role])
+        end
+        local swatch, codes = html:match('var%(%-%-([%w_]+)%)"></i>' .. label .. "%s*(.-)</span>")
+        local hex = codes and codes:match('<code class="' .. variant .. '">(#%x+)</code>')
+        if swatch ~= (role == "bg_base" and "base" or role) or hex ~= palette[role] then
+            problem("preview: Codex %s should be %s", label, palette[role])
+        end
     end
-    local semantic = { diffAdded = palette.git_add, diffRemoved = palette.git_delete, skill = palette.func }
-    if not vim.deep_equal(theme.semanticColors, semantic) then
-        problem("Codex diff or skill colours do not match the palette")
+end)
+
+check("Codex CLI uses only colours from its Elegy palette", function()
+    local text = assert(read(vim.fs.joinpath(root, "codex", "elegy-" .. variant .. ".tmTheme")))
+    local used = {}
+    for hex in text:gmatch("#%x+") do
+        if not vim.tbl_contains(palette, hex) then
+            problem("unexpected Codex CLI colour %s", hex)
+        end
+        used[hex] = true
     end
-    if theme.surface ~= palette.bg_base or theme.ink ~= palette.fg or theme.accent ~= palette.keyword then
-        problem("Codex background, foreground or accent does not match the palette")
+    for _, role in ipairs({ "bg_base", "fg", "keyword", "func", "type", "string", "param", "lifetime" }) do
+        if not used[palette[role]] then
+            problem("Codex CLI is missing %s", role)
+        end
     end
 end)
 

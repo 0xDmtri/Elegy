@@ -1,1 +1,0 @@
-codex-theme-v1:{"codeThemeId":"xcode","theme":{"accent":"#a31388","accentSource":"custom","contrast":45,"fonts":{"code":null,"ui":null},"ink":"#312f3a","opaqueWindows":true,"semanticColors":{"diffAdded":"#146735","diffRemoved":"#b3283c","skill":"#006278"},"surface":"#f6f3f5"},"variant":"light"}

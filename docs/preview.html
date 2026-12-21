@@ -56,8 +56,10 @@ figcaption { color: var(--secondary); font-size: 13px; padding: 12px 24px; backg
 .codex h2 { font-size: 15px; margin: 0; }
 .codex a { color: var(--keyword); }
 .codex .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
-.codex .roles { gap: 10px 22px; margin: 16px 0 0; font-size: 14px; }
-.roles span::before { content: ''; display: inline-block; vertical-align: -1px; width: .8em; height: .8em; margin-right: .6em; border-radius: 50%; background: currentColor; }
+.codex .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(218px, 1fr)); gap: 8px 20px; margin-top: 16px; font-size: 14px; }
+.roles span { display: flex; gap: 10px; align-items: center; }
+.roles i { width: 1em; height: 1em; border-radius: 50%; border: 1px solid var(--line); }
+.roles code { margin-left: auto; color: var(--secondary); font: inherit; user-select: all; }
 h1 { margin: 0; color: var(--fg); font-size: 16px; }
 a { color: var(--secondary); text-underline-offset: 4px; font-size: 13px; }
 section { padding: 16px 0; overflow: auto; }
@@ -186,18 +188,16 @@ small { color: var(--muted); font-size: inherit; }
 <figure class="codex">
   <section aria-label="Codex app palette">
     <div class="row">
-      <h2>Codex app</h2>
-      <small class="night">Night · Catppuccin syntax</small>
-      <small class="day">Day · Xcode syntax</small>
-      <a class="right night" href="../codex/elegy-night.txt">Open dark theme import</a>
-      <a class="right day" href="../codex/elegy-day.txt">Open light theme import</a>
+      <h2>Codex desktop · Interface colors</h2>
+      <small>Settings → Appearance · Code highlighting stays unchanged</small>
     </div>
-    <div class="row roles">
-      <span style="color:var(--fg)">Text</span>
-      <span class="k">Accent</span>
-      <span class="f">Skill</span>
-      <span style="color:var(--git_add)">Added</span>
-      <span style="color:var(--git_delete)">Removed</span>
+    <div class="roles">
+      <span><i style="background:var(--keyword)"></i>Accent <code class="day">#a31388</code><code class="night">#f181e6</code></span>
+      <span><i style="background:var(--base)"></i>Background <code class="day">#f6f3f5</code><code class="night">#171620</code></span>
+      <span><i style="background:var(--fg)"></i>Foreground <code class="day">#312f3a</code><code class="night">#eae6eb</code></span>
+      <span><i style="background:var(--git_add)"></i>Added lines <code class="day">#146735</code><code class="night">#8bd77c</code></span>
+      <span><i style="background:var(--git_delete)"></i>Removed lines <code class="day">#b3283c</code><code class="night">#f66475</code></span>
+      <span><i style="background:var(--func)"></i>Skill <code class="day">#006278</code><code class="night">#76d5e6</code></span>
     </div>
   </section>
   <section class="row" aria-label="Codex CLI theme">
