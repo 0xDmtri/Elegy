@@ -2,6 +2,8 @@
 -- nvim-treesitter's queries use. A capture without a group here falls back to
 -- its parent: `@keyword.import.rust` -> `@keyword.import` -> `@keyword`.
 
+local blend = require("elegy.util").blend
+
 ---@param c elegy.Palette
 ---@param o elegy.Resolved
 return function(c, o)
@@ -124,9 +126,10 @@ return function(c, o)
         -- Language specifics
         ["@constructor.lua"] = "Delimiter", -- the braces of a table
         ["@constant.builtin.rust"] = "@constant.enum", -- Some, None, Ok, Err
+        ["@type.trait.rust"] = { fg = blend(c.func, c.type, 0.28) },
         ["@lifetime.rust"] = "@label",
         ["@variable.parameter.typed.rust"] = { nocombine = true },
-        ["@punctuation.special.rust"] = { fg = c.macro }, -- `#` of an attribute, `$` in macro_rules
+        ["@punctuation.special.rust"] = "@punctuation.bracket", -- `#` and `#!` on attributes
         ["@markup.heading.1.delimiter.vimdoc"] = { fg = c.border },
         ["@markup.heading.2.delimiter.vimdoc"] = { fg = c.border },
     }

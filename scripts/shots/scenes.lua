@@ -8,12 +8,21 @@ local rust_ready = [[
   return tokens ~= nil and #tokens > 0 and #vim.diagnostic.get(0) >= 3
 ]]
 
+-- Keep the enclosing method pinned above the assignment and the derives in view.
+local function focus_shift(n)
+    n:cmd("call search('self.gear = Some')")
+    n:cmd("normal! 5kzt5j16|")
+    n:see("impl<'a> Drive for Car<'a> {")
+    n:see("#[derive(Debug, Clone, PartialEq, Eq)]")
+end
+
 ---@type shots.Scene[]
 return {
     {
         -- Rust with semantic tokens, diagnostics, Git signs, context and completion.
         name = "rust",
         cwd = "rust",
+        rows = 42,
         opts = { lsp = true },
         run = function(n)
             n:cmd("edit src/main.rs")
@@ -25,8 +34,7 @@ return {
             -- The cursor line, the context of the enclosing items, and inlay hints.
             n:cmd("set cursorline")
             n:lua("vim.lsp.inlay_hint.enable(true, { bufnr = 0 })")
-            n:cmd("normal! 44Gzt")
-            n:cmd("normal! 49G16|")
+            focus_shift(n)
             -- rust-analyzer can return syntax-only tokens while indexing.
             n:wait(
                 "Rust trait and async highlights",
@@ -43,7 +51,6 @@ return {
             ]]
             )
             n:sleep(800)
-            n:see("impl<'a> Drive for Car<'a> {")
             n:shot("rust-context")
             n:lua("vim.lsp.inlay_hint.enable(false, { bufnr = 0 })")
             n:cmd("set nocursorline")
@@ -390,9 +397,7 @@ return {
         run = function(n)
             n.terminal_bg = n:lua("return require('elegy').palette().bg_dim")
             n:cmd("edit rust/src/main.rs")
-            n:cmd("normal! 44Gzt")
-            n:cmd("normal! 49G16|")
-            n:see("impl<'a> Drive for Car<'a> {")
+            focus_shift(n)
             n:shot("transparent")
             n:lua("Snacks.picker.files()")
             n:see("sample.py")

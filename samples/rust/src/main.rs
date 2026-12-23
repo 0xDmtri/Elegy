@@ -7,13 +7,6 @@ use std::fmt::{self, Display};
 const REDLINE: u32 = 7_500;
 static mut LAPS: usize = 0;
 
-#[derive(Debug, Clone, PartialEq)]
-pub enum Gear {
-    Neutral,
-    Forward(u8),
-    Reverse,
-}
-
 #[derive(Debug, Default)]
 pub struct Car<'a> {
     name: &'a str,
@@ -49,6 +42,13 @@ impl<'a> Drive for Car<'a> {
         self.gear = Some(next.clone());
         Ok(next)
     }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Gear {
+    Neutral,
+    Forward(u8),
+    Reverse,
 }
 
 impl<'a> Car<'a> {

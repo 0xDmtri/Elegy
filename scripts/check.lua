@@ -685,7 +685,7 @@ check("LSP semantic token types are all defined, rust-analyzer's included", func
     end
 end)
 
-check("parameters, primitives and enum variants match across highlighters", function()
+check("parameters, primitives, enum variants and Rust derives match across highlighters", function()
     local function expect(groups, style)
         for _, name in ipairs(groups) do
             if not vim.deep_equal(resolve(hl, name), style) then
@@ -703,8 +703,62 @@ check("parameters, primitives and enum variants match across highlighters", func
         bold = true,
     })
     expect({ "@variable" }, { fg = palette.fg })
-    expect({ "@type", "@lsp.type.enum", "@lsp.type.selfTypeKeyword" }, { fg = palette.type })
+    expect({ "@type", "@lsp.type.enum", "@lsp.type.struct", "@lsp.type.interface", "@lsp.type.selfTypeKeyword" }, {
+        fg = palette.type,
+    })
+    expect({ "@function.macro", "@lsp.type.decorator", "@lsp.type.builtinAttribute" }, { fg = palette.macro })
+    expect({ "@punctuation.special.rust", "@lsp.type.attributeBracket", "@lsp.type.parenthesis", "@lsp.type.comma" }, {
+        fg = palette.punct,
+    })
     expect({ "@constant", "@constant.builtin", "@boolean" }, { fg = palette.constant })
+end)
+
+check("Rust traits and derives share a tint distinct from types and trait calls", function()
+    local trait = resolve(hl, "@type.trait.rust")
+    if not trait.fg or vim.tbl_count(trait) ~= 1 then
+        problem("trait names should only change foreground")
+    end
+    for _, name in ipairs({ "@lsp.type.interface.rust", "@lsp.type.derive" }) do
+        if not vim.deep_equal(resolve(hl, name), trait) then
+            problem("%s should match Rust trait names", name)
+        end
+    end
+    for _, name in ipairs({ "@type", "@function", "@lsp.typemod.method.trait.rust" }) do
+        if resolve(hl, name).fg == trait.fg then
+            problem("Rust trait names share a colour with %s", name)
+        end
+    end
+end)
+
+check("Rust treesitter tints trait names without tinting paths or type arguments", function()
+    local parser = vim.fn.globpath(vim.env.ELEGY_SITE, "parser/rust.*", true, true)[1]
+    if not parser then
+        return "Rust parser not installed"
+    end
+    vim.treesitter.language.add("rust", { path = parser })
+    local source = [[
+        #[derive(Debug /* local */, serde::Serialize)]
+        #[cfg_attr(feature = "serde", derive(serde::Deserialize))]
+        #[serde(transparent)]
+        struct Car<T>(T);
+        trait Drive<T: Clone + ?Sized> {}
+        impl<T: std::fmt::Display> Drive<Gear> for Car<T> where T: for<'a> Borrow<&'a Gear> {}
+        type Output = <Car<Gear> as lib::Drive<Gear>>::Output;
+    ]]
+    local tree = vim.treesitter.get_string_parser(source, "rust"):parse()[1]
+    local path = vim.fs.joinpath(runtime, "queries/rust/highlights.scm")
+    local query = vim.treesitter.query.parse("rust", assert(read(path)))
+    local names = {}
+    for id, node in query:iter_captures(tree:root(), source) do
+        if query.captures[id] == "type.trait" then
+            names[#names + 1] = vim.treesitter.get_node_text(node, source)
+        end
+    end
+    local expected =
+        { "Debug", "Serialize", "Deserialize", "Drive", "Clone", "Sized", "Display", "Drive", "Borrow", "Drive" }
+    if not vim.deep_equal(names, expected) then
+        problem("unexpected Rust trait captures: %s", vim.inspect(names))
+    end
 end)
 
 check("async names, trait calls and readonly variables keep distinct semantic styles", function()

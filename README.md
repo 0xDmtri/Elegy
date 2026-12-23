@@ -203,8 +203,10 @@ Parameters use italic lavender. Primitive types such as `u64` and enum variants
 such as `Ok` and `Err` use bold. With rust-analyzer, the parameter style follows
 each name into the function body.
 
-Semantic tokens also give Rust trait methods a violet tint, italicize async
-function and method names, and give `readonly` variables a soft pink tint.
+Rust trait names and derives use a cooler violet than structs and enums.
+Compare `Drive` with `Car` in the first line of the previews. Semantic tokens
+give trait methods a violet tint, italicize async function and method names,
+and give `readonly` variables a soft pink tint.
 Use `:Inspect` on a symbol to see its modifiers.
 
 One colorscheme, two backgrounds. Use `:set background=light` for Day or
